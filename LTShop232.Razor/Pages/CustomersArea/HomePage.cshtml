@@ -1,0 +1,243 @@
+﻿@page
+@model HomePageModel
+@{
+    ViewData["Title"] = "LTShop - Laptop & Linh Kiện Chính Hãng";
+}
+
+<style>
+    body {
+        background-color: #f6f9fc;
+        color: #2b3445;
+    }
+
+    /* 1. Header Section & Title */
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.25rem;
+    }
+
+    .section-title {
+        font-weight: 700;
+        font-size: 1.35rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #2b3445;
+    }
+
+    .view-all-btn {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #0d6efd;
+        text-decoration: none;
+        padding: 0.5rem 1rem;
+        border-radius: 50px;
+        background: #fff;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        transition: all 0.2s;
+    }
+
+        .view-all-btn:hover {
+            background: #0d6efd;
+            color: #fff !important;
+            transform: translateY(-2px);
+        }
+
+    /* 2. Banner and Ad styling */
+    .banner-container {
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    /* 3. Horizontal Scroll Wrapper (Không bị bẻ dòng trên mobile) */
+    .horizontal-scroll-container {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 1rem;
+        padding-bottom: 1rem;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+    }
+
+        .horizontal-scroll-container::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .horizontal-scroll-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .horizontal-scroll-container::-webkit-scrollbar-thumb {
+            background: #adb5bd;
+            border-radius: 10px;
+        }
+
+    .scroll-item {
+        flex: 0 0 calc(50% - 0.5rem); /* Mobile: 2 items */
+        scroll-snap-align: start;
+    }
+
+    @@media (min-width: 768px) {
+        .scroll-item {
+            flex: 0 0 calc(25% - 0.75rem); /* Tablet: 4 items */
+        }
+    }
+
+    @@media (min-width: 1200px) {
+        .scroll-item {
+            flex: 0 0 calc(16.666% - 0.85rem); /* PC: 6 items */
+        }
+    }
+
+    /* Quick category badge */
+    .quick-category {
+        background: #fff;
+        border-radius: 12px;
+        padding: 1rem;
+        text-align: center;
+        text-decoration: none;
+        color: #2b3445;
+        display: block;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        transition: all 0.2s;
+        border: 1px solid transparent;
+    }
+
+        .quick-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(13, 110, 253, 0.1);
+            border-color: #0d6efd;
+            color: #0d6efd;
+        }
+</style>
+
+<div class="container py-4">
+
+    <div class="row g-3 mb-4">
+        <div class="col-lg-8">
+            <div id="topSlider" class="carousel slide banner-container" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#topSlider" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#topSlider" data-bs-slide-to="1"></button>
+                </div>
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="https://picsum.photos/id/119/1000/400" class="d-block w-100" style="height: 320px; object-fit: cover;" alt="Sale 1">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://picsum.photos/id/180/1000/400" class="d-block w-100" style="height: 320px; object-fit: cover;" alt="Sale 2">
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#topSlider" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#topSlider" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+        </div>
+        <div class="col-lg-4 d-none d-lg-block">
+            <div class="banner-container mb-3" style="height: calc(50% - 0.5rem);">
+                <img src="https://picsum.photos/id/201/500/200" class="w-100 h-100" style="object-fit: cover;" alt="Side 1">
+            </div>
+            <div class="banner-container" style="height: calc(50% - 0.5rem);">
+                <img src="https://picsum.photos/id/370/500/200" class="w-100 h-100" style="object-fit: cover;" alt="Side 2">
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-5">
+        <div class="col-6 col-md-3">
+            <a href="#flash-sale" class="quick-category">
+                <div class="fs-2 mb-2">🔥</div>
+                <div class="fw-bold">Flash Sale</div>
+            </a>
+        </div>
+        <div class="col-6 col-md-3">
+            <a href="#gaming" class="quick-category">
+                <div class="fs-2 mb-2">🎮</div>
+                <div class="fw-bold">Laptop Gaming</div>
+            </a>
+        </div>
+        <div class="col-6 col-md-3">
+            <a href="#office" class="quick-category">
+                <div class="fs-2 mb-2">💼</div>
+                <div class="fw-bold">Laptop Văn Phòng</div>
+            </a>
+        </div>
+        <div class="col-6 col-md-3">
+            <a href="#ultrabook" class="quick-category">
+                <div class="fs-2 mb-2">⚡</div>
+                <div class="fw-bold">Ultrabook / AI</div>
+            </a>
+        </div>
+    </div>
+
+    <hr class="my-5" style="border-color: #e3e9ef; opacity: 0.8;">
+
+    <section class="mb-5" id="flash-sale">
+        <div class="section-header">
+            <div class="section-title text-danger">🔥 Flash Sale Giờ Vàng</div>
+            <a href="#" class="view-all-btn">Xem tất cả <i class="fas fa-arrow-right ms-1"></i></a>
+        </div>
+        <div class="horizontal-scroll-container">
+            @foreach (var p in Model.Data.FlashSaleProducts)
+            {
+                <div class="scroll-item">
+                    <partial name="_ProductCard" model="p" />
+                </div>
+            }
+        </div>
+    </section>
+
+    <section class="mb-5" id="gaming">
+        <div class="section-header">
+            <div class="section-title">🎮 Máy Trạm & Laptop Gaming</div>
+            <a href="#" class="view-all-btn">Xem tất cả <i class="fas fa-arrow-right ms-1"></i></a>
+        </div>
+        <div class="horizontal-scroll-container">
+            @foreach (var p in Model.Data.GamingProducts)
+            {
+                <div class="scroll-item">
+                    <partial name="_ProductCard" model="p" />
+                </div>
+            }
+        </div>
+    </section>
+
+    <section class="mb-5" id="office">
+        <div class="section-header">
+            <div class="section-title">💼 Laptop Văn Phòng / Học Tập</div>
+            <a href="#" class="view-all-btn">Xem tất cả <i class="fas fa-arrow-right ms-1"></i></a>
+        </div>
+        <div class="horizontal-scroll-container">
+            @foreach (var p in Model.Data.OfficeProducts)
+            {
+                <div class="scroll-item">
+                    <partial name="_ProductCard" model="p" />
+                </div>
+            }
+        </div>
+    </section>
+
+    <section class="mb-5" id="ultrabook">
+        <div class="section-header">
+            <div class="section-title">⚡ Mỏng Nhẹ Cao Cấp / AI Laptop</div>
+            <a href="#" class="view-all-btn">Xem tất cả <i class="fas fa-arrow-right ms-1"></i></a>
+        </div>
+        <div class="horizontal-scroll-container">
+            @foreach (var p in Model.Data.AiProducts)
+            {
+                <div class="scroll-item">
+                    <partial name="_ProductCard" model="p" />
+                </div>
+            }
+        </div>
+    </section>
+
+</div>

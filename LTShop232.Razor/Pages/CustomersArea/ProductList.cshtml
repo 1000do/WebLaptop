@@ -1,0 +1,98 @@
+﻿@* Project code file locations (maintain this list at the top of each file):
+   - LTShop232.Razor\Pages\CustomersArea\ProductList.cshtml *@
+@page "{id:int?}"
+@model LTShop232.Razor.Pages.CustomersArea.ProductListModel
+@{
+    ViewData["Title"] = Model.Vm.CategoryName;
+}
+
+<div class="container py-4">
+    <!-- Breadcrumb (Điều hướng) -->
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Trang chủ</a></li>
+            <li class="breadcrumb-item active" aria-current="page">@Model.Vm.CategoryName</li>
+        </ol>
+    </nav>
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">@Model.Vm.CategoryName</h2>
+        <span class="text-muted">Tìm thấy @Model.Vm.TotalCount sản phẩm</span>
+    </div>
+
+    <!-- Filter Area (Placeholder - Sau này thêm Filter tại đây) -->
+    <div class="card mb-4 bg-light border-0">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-3">
+                    <!-- Ví dụ: Dropdown sắp xếp -->
+                    <select class="form-select form-select-sm">
+                        <option>Mới nhất</option>
+                        <option>Giá tăng dần</option>
+                        <option>Giá giảm dần</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product List -->
+    @if (Model.Vm.Products.Any())
+    {
+        <div class="row g-3">
+            @foreach (var p in Model.Vm.Products)
+            {
+                <div class="col-6 col-md-3 col-lg-2">
+                    <!-- ✅ TÁI SỬ DỤNG PARTIAL VIEW -->
+                    <partial name="_ProductCard" model="p" />
+                </div>
+            }
+        </div>
+
+        <!-- Pagination -->
+        @if (Model.Vm.TotalPages > 1)
+        {
+            <div class="mt-5 d-flex justify-content-center">
+                <nav>
+                    <ul class="pagination">
+                        <!-- Nút Previous -->
+                        <li class="page-item @(Model.Vm.Page == 1 ? "disabled" : "")">
+                            <a class="page-link"
+                               asp-route-id="@(Model.Vm.CategoryId > 0 ? Model.Vm.CategoryId : null)"
+                               asp-route-keyword="@Model.CurrentKeyword"
+                               asp-route-p="@(Model.Vm.Page - 1)">Trước</a>
+                        </li>
+
+                        <!-- Số trang -->
+                        @for (int i = 1; i <= Model.Vm.TotalPages; i++)
+                        {
+                            <li class="page-item @(i == Model.Vm.Page ? "active" : "")">
+                                <a class="page-link"
+                                   asp-route-id="@(Model.Vm.CategoryId > 0 ? Model.Vm.CategoryId : null)"
+                                   asp-route-keyword="@Model.CurrentKeyword"
+                                   asp-route-p="@i">@i</a>
+                            </li>
+                        }
+
+                        <!-- Nút Next -->
+                        <li class="page-item @(Model.Vm.Page == Model.Vm.TotalPages ? "disabled" : "")">
+                            <a class="page-link"
+                               asp-route-id="@(Model.Vm.CategoryId > 0 ? Model.Vm.CategoryId : null)"
+                               asp-route-keyword="@Model.CurrentKeyword"
+                               asp-route-p="@(Model.Vm.Page + 1)">Sau</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <img src="/images/empty-box.png" alt="No data" style="width: 120px; opacity: 0.5;" class="mb-3" />
+            <h5 class="text-muted">Không tìm thấy sản phẩm nào phù hợp!</h5>
+            <a href="/" class="btn btn-primary mt-3">Quay lại trang chủ</a>
+        </div>
+    }
+</div>

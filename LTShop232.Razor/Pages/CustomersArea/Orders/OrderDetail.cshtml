@@ -1,0 +1,346 @@
+﻿@page "{id:int}/{index:int}"
+@model LTShop232.Razor.Pages.CustomersArea.Orders.OrderDetailModel
+@{
+    ViewData["Title"] = "Chi tiết đơn hàng #" + Model.Index;
+}
+
+<style>
+    :root {
+        --primary-color: #0d6efd;
+        --success-color: #198754;
+        --bg-light: #f8f9fa;
+        --text-muted: #6c757d;
+    }
+
+    body {
+        background-color: #f4f6f9;
+    }
+
+    .order-container {
+        max-width: 1000px;
+        margin: auto;
+    }
+
+    /* Card Styling */
+    .custom-card {
+        border: none;
+        border-radius: 16px;
+        box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.05);
+        background: #fff;
+        margin-bottom: 1.5rem;
+        transition: transform 0.2s ease;
+    }
+
+    /* Stepper Styling */
+    .stepper-track {
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+        margin-top: 2rem;
+        margin-bottom: 1rem;
+    }
+
+    .stepper-track::before {
+        content: '';
+        position: absolute;
+        top: 20px;
+        left: 50px;
+        right: 50px;
+        height: 4px;
+        background: #e9ecef;
+        z-index: 1;
+    }
+
+    .stepper-progress {
+        position: absolute;
+        top: 20px;
+        left: 50px;
+        height: 4px;
+        background: var(--success-color);
+        z-index: 2;
+        transition: width 0.4s ease;
+    }
+
+    .step-item {
+        position: relative;
+        z-index: 3;
+        width: 100px;
+        text-align: center;
+    }
+
+    .step-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: #fff;
+        border: 3px solid #e9ecef;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 10px;
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+    }
+
+    .step-item.active .step-icon {
+        background: var(--success-color);
+        border-color: #c3e6cb;
+        color: white;
+        box-shadow: 0 0 0 4px rgba(40, 167, 69, 0.2);
+    }
+
+    .step-text {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text-muted);
+    }
+
+    .step-item.active .step-text {
+        color: #212529;
+    }
+
+    /* Products List */
+    .product-img {
+        width: 64px;
+        height: 64px;
+        object-fit: cover;
+        border-radius: 12px;
+        background: #f8f9fa;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: rgba(0,0,0,0.01);
+    }
+
+    /* Info Section */
+    .info-box {
+        background: #f8f9fa;
+        border-radius: 12px;
+        padding: 1.25rem;
+        height: 100%;
+    }
+
+    .status-badge-cancel {
+        background-color: #fff5f5;
+        border: 1px solid #ffcccc;
+        border-radius: 12px;
+        padding: 2rem;
+    }
+</style>
+
+<div class="container py-4 order-container">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4">
+        <div>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-1">
+                    <li class="breadcrumb-item"><a asp-page="/CustomersArea/Orders/Index" class="text-secondary text-decoration-none">Đơn hàng của tôi</a></li>
+                    <li class="breadcrumb-item active fw-bold text-dark">Chi tiết</li>
+                </ol>
+            </nav>
+            <h3 class="fw-bold text-dark m-0">Chi tiết đơn hàng <span class="text-primary">#@Model.Index</span></h3>
+        </div>
+        <a asp-page="/CustomersArea/Orders/Index" class="btn btn-outline-secondary btn-sm rounded-pill px-3 mt-3 mt-md-0">
+            <i class="fas fa-chevron-left me-2"></i>Quay lại danh sách
+        </a>
+    </div>
+
+    @if (Model.Order != null)
+    {
+        <div class="custom-card">
+            <div class="card-body p-4 p-md-5">
+                @if (Model.Order.Status == 4)
+                {
+                    <div class="text-center status-badge-cancel">
+                        <div class="display-5 text-danger mb-3"><i class="fas fa-times-circle"></i></div>
+                        <h4 class="text-danger fw-bold">Đơn hàng đã bị hủy</h4>
+                        <p class="text-muted mb-0">Rất tiếc, đơn hàng này không được tiếp tục xử lý.</p>
+                    </div>
+                }
+                else
+                {
+                    <div class="stepper-track">
+                        @{
+                            // Tính toán chiều rộng thanh tiến trình (0, 1, 2, 3)
+                            var progressWidth = Model.Order.Status switch {
+                                1 => 33.33,
+                                2 => 66.66,
+                                3 => 100,
+                                _ => 0
+                            };
+                        }
+                        <div class="stepper-progress" style="width: @(progressWidth)%;"></div>
+
+                        <div class="step-item @(Model.Order.Status >= 0 ? "active" : "")">
+                            <div class="step-icon"><i class="fas fa-receipt"></i></div>
+                            <div class="step-text">Chờ xác nhận</div>
+                        </div>
+                        <div class="step-item @(Model.Order.Status >= 1 ? "active" : "")">
+                            <div class="step-icon"><i class="fas fa-box"></i></div>
+                            <div class="step-text">Đã xác nhận</div>
+                        </div>
+                        <div class="step-item @(Model.Order.Status >= 2 ? "active" : "")">
+                            <div class="step-icon"><i class="fas fa-shipping-fast"></i></div>
+                            <div class="step-text">Đang giao hàng</div>
+                        </div>
+                        <div class="step-item @(Model.Order.Status >= 3 ? "active" : "")">
+                            <div class="step-icon"><i class="fas fa-check-circle"></i></div>
+                            <div class="step-text">Đã nhận</div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="custom-card h-100 mb-0">
+                    <div class="card-header bg-transparent border-0 pt-4 px-4 pb-0">
+                        <h5 class="fw-bold m-0"><i class="fas fa-map-marker-alt text-primary me-2"></i>Thông tin giao nhận</h5>
+                    </div>
+                    <div class="card-body px-4 pb-4">
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <div class="info-box">
+                                    <small class="text-muted d-block mb-1">Địa chỉ nhận hàng</small>
+                                    <span class="fw-bold text-dark">@(Model.Order.AddressId ?? "Chưa có thông tin địa chỉ")</span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="info-box">
+                                    <small class="text-muted d-block mb-1">Hình thức thanh toán</small>
+                                    <span class="fw-bold text-primary">
+                                        <i class="fas fa-credit-card me-1"></i>
+                                        @(Model.Order.StatusPayment switch {
+                                            0 => "Thanh toán COD",
+                                            1 => "Chuyển khoản",
+                                            2 => "Ví điện tử",
+                                            _ => "Khác"
+                                        })
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="info-box">
+                                    <small class="text-muted d-block mb-1">Ghi chú đơn hàng</small>
+                                    <span class="text-dark fst-italic">“@(Model.Order.Note ?? "Không có ghi chú")”</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    @if (Model.Order.Status == 0)
+                    {
+                        <div class="card-footer bg-transparent border-0 px-4 pb-4 pt-0 text-end">
+                            <form method="post" asp-page-handler="Cancel" asp-route-id="@Model.Order.OrderId" asp-route-index="@Model.Index">
+                                <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-4" 
+                                        onclick="return confirm('Bạn có thực sự muốn hủy đơn hàng này không?');">
+                                    <i class="fas fa-trash-alt me-1"></i> Hủy đơn hàng
+                                </button>
+                            </form>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="custom-card h-100 mb-0">
+                    <div class="card-header bg-transparent border-0 pt-4 px-4 pb-0">
+                        <h5 class="fw-bold m-0"><i class="fas fa-file-invoice-dollar text-primary me-2"></i>Tổng kết chi phí</h5>
+                    </div>
+                    <div class="card-body px-4 pb-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between mb-3">
+                                <span class="text-muted">Tiền hàng (Tạm tính)</span>
+                                <span class="fw-bold">@(Model.Order.TotalPrice?.ToString("N0")) ₫</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-3">
+                                <span class="text-muted">Giảm giá</span>
+                                <span class="text-success fw-bold">0 ₫</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-3">
+                                <span class="text-muted">Phí vận chuyển</span>
+                                <span class="text-success fw-bold">Miễn phí</span>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <hr class="my-3" style="border-top: 2px dashed #e9ecef;">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold fs-5">Thành tiền</span>
+                                <span class="fs-3 fw-bold text-danger">@(Model.Order.TotalPrice?.ToString("N0") ?? "0") ₫</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12">
+                <div class="custom-card">
+                    <div class="card-header bg-transparent border-0 pt-4 px-4 pb-2">
+                        <h5 class="fw-bold m-0"><i class="fas fa-shopping-bag text-primary me-2"></i>Sản phẩm đã mua</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light text-secondary" style="font-size: 0.85rem;">
+                                    <tr>
+                                        <th class="ps-4">Sản phẩm</th>
+                                        <th class="text-center">Số lượng</th>
+                                        <th class="text-end">Đơn giá</th>
+                                        <th class="text-end pe-4">Thành tiền</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (Model.Order.OrderDetails != null && Model.Order.OrderDetails.Any())
+                                    {
+                                        foreach (var item in Model.Order.OrderDetails)
+                                        {
+                                            <tr>
+                                                <td class="ps-4">
+                                                    <div class="d-flex align-items-center py-2">
+                                                        <img src="@(item.ProductImage ?? "/images/no-image.png")" class="product-img me-3" alt="@item.ProductName" />
+                                                        <div>
+                                                            <div class="fw-bold text-dark">@item.ProductName</div>
+                                                            <small class="text-muted">ID: @item.ProductId</small>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td class="text-center fw-bold text-secondary">x @item.Quantity</td>
+                                                <td class="text-end text-muted">@item.Price.ToString("N0") ₫</td>
+                                                <td class="text-end fw-bold text-dark pe-4">@((item.Price * item.Quantity).ToString("N0")) ₫</td>
+                                            </tr>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <tr>
+                                            <td colspan="4" class="text-center py-5 text-muted">
+                                                <i class="fas fa-box-open d-block mb-3 fs-1 text-secondary"></i>
+                                                <p class="mb-0">Đơn hàng không có dữ liệu sản phẩm.</p>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="custom-card text-center py-5">
+            <div class="card-body">
+                <img src="/images/empty-order.png" style="width: 160px; opacity: 0.6" class="mb-4" alt="Empty list">
+                <h4 class="fw-bold text-dark">Không tìm thấy đơn hàng</h4>
+                <p class="text-muted">Dữ liệu đơn hàng có thể đã bị xóa hoặc không hợp lệ.</p>
+                <a asp-page="/CustomersArea/Orders/Index" class="btn btn-primary rounded-pill px-4 mt-2">
+                    <i class="fas fa-arrow-left me-2"></i>Quay lại trang Đơn hàng
+                </a>
+            </div>
+        </div>
+    }
+</div>

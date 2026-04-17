@@ -1,0 +1,51 @@
+﻿@page "{id:int}"
+@model LTShop232.Razor.Pages.AdminArea.ProductTypes.EditModel
+@{
+    ViewData["Title"] = "Edit Product Type";
+}
+
+
+<div class="container-fluid py-4">
+
+    <div class="card shadow-sm border-0 rounded-4">
+        <div class="card-body p-4">
+
+            <h3 class="fw-bold mb-4">Edit Product Type</h3>
+
+            <form method="post">
+
+                <input type="hidden" asp-for="Type.TypeId" />
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Type Name</label>
+                    <input asp-for="Type.TypeName"
+                           class="form-control form-control-lg rounded-3" />
+                    <span asp-validation-for="Type.TypeName"
+                          class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Description</label>
+                    <textarea asp-for="Type.TypeDescription"
+                              rows="4"
+                              class="form-control rounded-3"></textarea>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit"
+                            class="btn btn-primary px-4">
+                        Update
+                    </button>
+
+                    <a asp-page="Index"
+                       class="btn btn-outline-secondary px-4">
+                        Cancel
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>

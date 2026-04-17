@@ -1,0 +1,220 @@
+﻿@using Microsoft.Extensions.Configuration
+@model LTShop232.Razor.VMs.ProductDetailVm
+@inject IConfiguration Configuration
+
+@{
+    var internalApiUrl = Configuration["ApiSettings:BaseUrl"] ?? "http://localhost:8080/";
+    var publicUrl = Configuration["ApiSettings:BrowserUrl"];
+    var browserApiUrl = !string.IsNullOrEmpty(publicUrl)
+                        ? publicUrl
+                        : (internalApiUrl.Contains("ltshop-api") ? "http://localhost:8080/" : internalApiUrl);
+
+    var ratingPrefix = $"rating-{Model.Product.ProductId}";
+}
+
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+        <h5 class="fw-bold mb-0">Đánh giá & Bình luận (@Model.TotalReview)</h5>
+        <span class="badge bg-warning text-dark fs-6">
+            @Model.AverageStar <i class="bi bi-star-fill"></i>
+        </span>
+    </div>
+
+    <div class="card-body">
+        <!-- DANH SÁCH 3 COMMENT MỚI NHẤT -->
+        @if (Model.TopReviews.Any())
+        {
+            <div class="review-list mb-4">
+                @foreach (var r in Model.TopReviews)
+                {
+                    <div class="d-flex mb-3 border-bottom pb-3">
+                        <img src="@(r.UserAvatar ?? "/images/default-avatar.png")"
+                             class="rounded-circle me-3" width="50" height="50" style="object-fit:cover">
+
+                        <div class="flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h6 class="fw-bold mb-1">@r.UserName</h6>
+                                    <div class="text-warning small mb-1">
+                                        @for (int i = 1; i <= 5; i++)
+                                        {
+                                            <i class="bi @(i <= r.Star ? "bi-star-fill" : "bi-star")"></i>
+                                        }
+                                    </div>
+                                </div>
+
+                                <div class="d-flex align-items-center gap-2">
+                                    <small class="text-muted" style="font-size: 0.85rem;">@r.TimeAgo</small>
+
+                                    <!-- NÚT SỬA/XÓA CỦA USER -->
+                                    @if (r.UserId == Model.CurrentUserId && Model.CurrentUserId > 0)
+                                    {
+                                        <button class="btn btn-sm text-primary border-0 p-0"
+                                                onclick="openEditModal(@r.ReviewId, @r.Star, `@r.Comment`)">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </button>
+
+                                        <!-- ✅ XÓA BẰNG AJAX -->
+                                        <button class="btn btn-sm text-danger border-0 p-0" onclick="deleteReview(@r.ReviewId)">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    }
+                                </div>
+                            </div>
+                            <p class="mb-0 text-dark mt-1">@r.Comment</p>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            @if (Model.TotalReview > 3)
+            {
+                <div class="text-center mb-4">
+                    <button class="btn btn-outline-primary rounded-pill btn-sm" onclick="loadAllReviews(@Model.Product.ProductId)">
+                        Xem tất cả @Model.TotalReview đánh giá
+                    </button>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="text-center py-4 text-muted">
+                <i class="bi bi-chat-square-text fs-1 d-block mb-2 opacity-50"></i>
+                Chưa có đánh giá nào.
+            </div>
+        }
+
+        <!-- ✅ THÊM MỚI ĐÁNH GIÁ BẰNG AJAX -->
+        @if (Model.CurrentUserId > 0)
+        {
+            <div class="bg-light p-3 rounded">
+                <h6 class="fw-bold mb-3"><i class="bi bi-pencil-square me-2"></i>Viết đánh giá của bạn</h6>
+
+                <!-- Đã xóa asp-page-handler, thay bằng onsubmit gọi Javascript -->
+                <form onsubmit="submitReview(event, @Model.Product.ProductId)">
+                    <div class="mb-2 d-flex align-items-center">
+                        <label class="me-3 mb-0">Chất lượng:</label>
+                        <div class="rating-css">
+                            <div class="star-icon">
+                                @for (int i = 5; i >= 1; i--)
+                                {
+                                    <input type="radio" value="@i" name="Star" id="@ratingPrefix-@i" @(i == 5 ? "checked" : "none")>
+                                    <label for="@ratingPrefix-@i" class="bi bi-star-fill"></label>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-2">
+                        <textarea name="Comment" class="form-control" rows="2"
+                              placeholder="Sản phẩm thế nào? Hãy chia sẻ cảm nhận..." required></textarea>
+                    </div>
+
+                    <div class="text-end">
+                        <button type="submit" id="btnSubmitReview" class="btn btn-primary btn-sm px-4">Gửi đánh giá</button>
+                    </div>
+                </form>
+            </div>
+        }
+        else
+        {
+            <div class="bg-light p-3 rounded text-center">
+                <p class="mb-2 text-muted"><i class="bi bi-lock me-2"></i>Hãy đăng nhập để viết đánh giá</p>
+                <a href="/User/Login" class="btn btn-outline-primary btn-sm px-4">Đăng nhập ngay</a>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- ✅ BỔ SUNG: MODAL SỬA ĐÁNH GIÁ -->
+<div class="modal fade" id="editReviewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold">Sửa đánh giá</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form onsubmit="submitEditReview(event)">
+                    <input type="hidden" id="editReviewId" />
+
+                    <div class="mb-3 d-flex align-items-center">
+                        <label class="me-3 mb-0">Chất lượng:</label>
+                        <div class="rating-css">
+                            <div class="star-icon">
+                                @for (int i = 5; i >= 1; i--)
+                                {
+                                    <input type="radio" value="@i" name="EditStar" id="edit-rating-@i">
+                                    <label for="edit-rating-@i" class="bi bi-star-fill"></label>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <textarea id="editComment" class="form-control" rows="3" required></textarea>
+                    </div>
+
+                    <div class="text-end">
+                        <button type="submit" id="btnSubmitEdit" class="btn btn-primary">Lưu thay đổi</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL XEM TẤT CẢ (Giữ nguyên) -->
+<div class="modal fade" id="reviewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold">Tất cả đánh giá</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="reviewModalContent" class="text-center">
+                    <div class="spinner-border text-primary" role="status"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .rating-css input {
+        display: none;
+    }
+
+        .rating-css input + label {
+            font-size: 18px;
+            color: #ccc;
+            cursor: pointer;
+            margin: 0 2px;
+        }
+
+        .rating-css input:checked + label ~ label {
+            color: #ffc107;
+        }
+
+        .rating-css input:checked + label {
+            color: #ffc107;
+        }
+
+    .rating-css label:active {
+        transform: scale(0.8);
+    }
+
+    .star-icon {
+        direction: rtl;
+        display: inline-flex;
+    }
+
+        .star-icon label:hover, .star-icon label:hover ~ label {
+            color: #ffc107;
+        }
+</style>
+
+<script>
+  
+</script>

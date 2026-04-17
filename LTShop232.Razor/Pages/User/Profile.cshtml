@@ -1,0 +1,74 @@
+﻿@page
+@model LTShop232.Razor.Pages.User.ProfileModel
+@{
+    ViewData["Title"] = "Thông tin cá nhân";
+}
+
+<div class="container mt-4">
+    <section class="mb-5">
+        <h4 class="mb-4">👤 Thông tin cá nhân</h4>
+
+        @if (Model.User == null)
+        {
+            <div class="alert alert-warning text-center py-4">
+                <i class="bi bi-exclamation-triangle me-2"></i>
+                Không tìm thấy thông tin người dùng. Vui lòng đăng nhập lại hoặc liên hệ hỗ trợ.
+            </div>
+        }
+        else
+        {
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                    <div class="text-center mb-4">
+                        @if (!string.IsNullOrEmpty(Model.User.Avatar))
+                        {
+                            <img src="@Model.User.Avatar"
+                                 alt="Avatar"
+                                 class="rounded-circle img-fluid shadow"
+                                 style="width: 140px; height: 140px; object-fit: cover; border: 4px solid #0d6efd;" />
+                        }
+                        else
+                        {
+                            <img src="https://via.placeholder.com/140?text=Avatar"
+                                 alt="Avatar mặc định"
+                                 class="rounded-circle img-fluid shadow"
+                                 style="width: 140px; height: 140px; object-fit: cover; border: 4px solid #6c757d;" />
+                        }
+                    </div>
+
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4 fw-medium text-muted">Username:</dt>
+                        <dd class="col-sm-8">@Model.User.Username</dd>
+
+                        <dt class="col-sm-4 fw-medium text-muted">Họ tên:</dt>
+                        <dd class="col-sm-8">@Model.User.Name</dd>
+
+                        <dt class="col-sm-4 fw-medium text-muted">Email:</dt>
+                        <dd class="col-sm-8">@Model.User.Email</dd>
+
+                        <dt class="col-sm-4 fw-medium text-muted">Số điện thoại:</dt>
+                        <dd class="col-sm-8">@(Model.User.PhoneNumber ?? "Chưa cập nhật")</dd>
+                    </dl>
+
+                    <hr class="my-4" />
+
+                    <div class="d-flex gap-3 justify-content-center justify-content-md-start">
+                        <a asp-page="/User/EditProfile" class="btn btn-primary">
+                            <i class="bi bi-pencil-square"></i> Chỉnh sửa thông tin
+                        </a>
+
+                        <a asp-page="/User/Address" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Quản lý địa chỉ
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Optional: Gợi ý thêm -->
+            <div class="alert alert-light mt-4 small text-center">
+                <i class="bi bi-shield-lock me-2"></i>
+                Thông tin cá nhân được bảo mật và chỉ sử dụng cho mục đích giao dịch & hỗ trợ.
+            </div>
+        }
+    </section>
+</div>

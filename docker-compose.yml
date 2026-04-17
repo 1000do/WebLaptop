@@ -1,0 +1,59 @@
+﻿services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: ltshop-sql
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: ${SA_PASSWORD}
+    ports:
+      - "1433:1433"
+    volumes:
+      - sql_data:/var/opt/mssql
+
+  api:
+    image: mcr.microsoft.com/dotnet/sdk:8.0
+    container_name: ltshop-api
+    working_dir: /app/LTShop232.API
+    volumes:
+      - .:/app
+      # 🔥 THÊM 2 DÒNG NÀY: Cô lập bin/obj của API
+      - /app/LTShop232.API/bin
+      - /app/LTShop232.API/obj
+    environment:
+      Cloudinary__Enabled: ${CLOUDINARY_ENABLED}
+      Cloudinary__CloudName: ${CLOUDINARY_CLOUD_NAME}
+      Cloudinary__ApiKey: ${CLOUDINARY_API_KEY}
+      Cloudinary__ApiSecret: ${CLOUDINARY_API_SECRET}
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: >
+        Server=sqlserver,1433;
+        Database=${DB_NAME};
+        User Id=sa;
+        Password=${SA_PASSWORD};
+        TrustServerCertificate=True
+    command: dotnet watch run --urls=http://0.0.0.0:8080
+    ports:
+      - "8080:8080"
+    depends_on:
+      - sqlserver
+
+  razor:
+    image: mcr.microsoft.com/dotnet/sdk:8.0
+    container_name: ltshop-razor
+    working_dir: /app/LTShop232.Razor
+    volumes:
+      - .:/app
+      # 🔥 THÊM 2 DÒNG NÀY: Cô lập bin/obj của Razor
+      - /app/LTShop232.Razor/bin
+      - /app/LTShop232.Razor/obj
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ApiSettings__BaseUrl: http://ltshop-api:8080
+    command: dotnet watch run --urls=http://0.0.0.0:8081
+    ports:
+      - "8081:8081"
+    depends_on:
+      - api
+
+volumes:
+  sql_data:

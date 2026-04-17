@@ -1,0 +1,91 @@
+﻿@page
+@model LTShop232.Razor.Pages.AdminArea.Dashboard.IndexModel
+@{
+    ViewData["Title"] = "Tổng quan";
+
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0">Bảng Điều Khiển</h2>
+    <span class="text-muted">Hôm nay: @DateTime.Now.ToString("dd/MM/yyyy")</span>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm bg-primary text-white h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-uppercase mb-2 opacity-75">Tổng Sản Phẩm</h6>
+                        <h2 class="mb-0 fw-bold">120</h2>
+                    </div>
+                    <i class="bi bi-box-seam fs-1 opacity-50"></i>
+                </div>
+            </div>
+            <div class="card-footer bg-transparent border-0">
+                <a href="/AdminArea/Products/Index" class="text-white text-decoration-none small">
+                    Quản lý <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm bg-success text-white h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-uppercase mb-2 opacity-75">Đơn Hàng Mới</h6>
+                        <h2 class="mb-0 fw-bold">25</h2>
+                    </div>
+                    <i class="bi bi-cart-check fs-1 opacity-50"></i>
+                </div>
+            </div>
+            <div class="card-footer bg-transparent border-0">
+                <a href="#" class="text-white text-decoration-none small">
+                    Xem đơn hàng <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm bg-warning text-dark h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-uppercase mb-2 opacity-75">Khách Hàng</h6>
+                        <h2 class="mb-0 fw-bold">450</h2>
+                    </div>
+                    <i class="bi bi-people fs-1 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm bg-danger text-white h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-uppercase mb-2 opacity-75">Cảnh Báo (Hết hàng)</h6>
+                        <h2 class="mb-0 fw-bold">3</h2>
+                    </div>
+                    <i class="bi bi-exclamation-triangle fs-1 opacity-50"></i>
+                </div>
+            </div>
+            <div class="card-footer bg-transparent border-0">
+                <a href="/AdminArea/Notifications/Index" class="text-white text-decoration-none small">
+                    Chi tiết <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <h5 class="fw-bold mb-3">Chào mừng bạn quay trở lại!</h5>
+        <p class="text-muted">Sử dụng thanh công cụ bên trái để quản lý các thành phần của hệ thống (Sản phẩm, Màu sắc, CPU...).</p>
+    </div>
+</div>

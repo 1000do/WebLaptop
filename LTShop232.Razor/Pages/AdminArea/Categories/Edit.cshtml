@@ -1,0 +1,44 @@
+﻿@page "{id:int}"
+@model LTShop232.Razor.Pages.AdminArea.Categories.EditModel
+@{
+    ViewData["Title"] = "Edit Category";
+}
+
+
+<div class="container-fluid py-4">
+
+    <div class="card shadow-sm border-0 rounded-4">
+        <div class="card-body p-4">
+
+            <h3 class="fw-bold mb-4">Edit Category</h3>
+
+            <form method="post">
+
+                <input type="hidden" asp-for="Category.Id" />
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Category Name</label>
+                    <input asp-for="Category.Name"
+                           class="form-control form-control-lg rounded-3" />
+                    <span asp-validation-for="Category.Name"
+                          class="text-danger small"></span>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit"
+                            class="btn btn-primary px-4">
+                        Update
+                    </button>
+
+                    <a asp-page="Index"
+                       class="btn btn-outline-secondary px-4">
+                        Cancel
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>

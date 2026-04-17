@@ -1,0 +1,61 @@
+﻿@model List<LTShop232.Razor.VMs.MasterDataVm>
+
+<li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle text-white fw-semibold d-flex align-items-center gap-1 nav-link-custom"
+       href="#" id="categoryDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+        <i class="bi bi-grid-fill fs-5"></i> Danh mục
+    </a>
+
+    <ul class="dropdown-menu dropdown-menu-custom p-2 category-menu-board" aria-labelledby="categoryDropdown" style="width: 280px;">
+        <li class="dropdown-header text-uppercase text-secondary fw-bold mb-1" style="font-size: 0.75rem; letter-spacing: 0.5px;">
+            Phân loại sản phẩm
+        </li>
+        <li><hr class="dropdown-divider my-1 opacity-25" /></li>
+
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var item in Model)
+            {
+                <li>
+                    @* 🔗 Giữ nguyên Tag Helper điều hướng của bạn *@
+                    <a class="dropdown-item d-flex align-items-center justify-content-between py-2 px-3 rounded-3 mb-1"
+                       asp-page="/CustomersArea/ProductList" asp-route-id="@item.Id">
+
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="category-icon-bg d-flex align-items-center justify-content-center rounded-3">
+                                <i class="@GetCategoryIcon(item.Name) fs-5"></i>
+                            </span>
+                            <span class="fw-semibold">@item.Name</span>
+                        </div>
+                        <i class="bi bi-chevron-right text-muted fs-7"></i>
+                    </a>
+                </li>
+            }
+        }
+        else
+        {
+            <li>
+                <span class="dropdown-item text-muted text-center py-3">
+                    <div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div>
+                    Đang nạp danh mục...
+                </span>
+            </li>
+        }
+    </ul>
+</li>
+
+@functions {
+    // 🎨 Logic tự động gán icon thông minh theo chữ cái tên Danh mục của bạn
+    public string GetCategoryIcon(string name)
+    {
+        if (string.IsNullOrEmpty(name)) return "bi bi-tag";
+
+        name = name.ToLower();
+        if (name.Contains("gaming")) return "bi bi-controller";
+        if (name.Contains("văn phòng") || name.Contains("office")) return "bi bi-briefcase";
+        if (name.Contains("phụ kiện") || name.Contains("gear")) return "bi bi-keyboard";
+        if (name.Contains("apple") || name.Contains("macbook")) return "bi bi-apple";
+
+        return "bi bi-laptop"; // Icon laptop mặc định
+    }
+}

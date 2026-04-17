@@ -1,0 +1,122 @@
+﻿<footer class="bg-dark text-light pt-5 pb-3 mt-auto">
+    <div class="container">
+        <div class="row gy-4">
+
+            <div class="col-lg-4 col-md-6">
+                <h5 class="fw-bold mb-3 text-white">
+                    <i class="bi bi-lightning-charge-fill text-warning me-1"></i>LTShop Online
+                </h5>
+                <p class="text-secondary small mb-3" style="line-height: 1.6;">
+                    Nền tảng mua sắm laptop & thiết bị công nghệ chính hãng hàng đầu,
+                    phục vụ mọi nhu cầu học tập – làm việc – gaming giải trí đỉnh cao.
+                </p>
+                <div class="d-flex gap-2">
+                    <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="social-icon"><i class="bi bi-youtube"></i></a>
+                    <a href="#" class="social-icon"><i class="bi bi-tiktok"></i></a>
+                    <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-2 col-md-6">
+                <h6 class="fw-bold mb-3 text-white text-uppercase" style="font-size: 0.85rem; letter-spacing: 1px;">Khám phá</h6>
+                <ul class="list-unstyled footer-links">
+                    <li><a asp-page="/Index" class="text-secondary small">Trang chủ</a></li>
+                    <li><a href="#gaming" class="text-secondary small">Laptop Gaming</a></li>
+                    <li><a href="#office" class="text-secondary small">Laptop Văn phòng</a></li>
+                    <li><a href="#ultrabook" class="text-secondary small">Ultrabook / AI</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <h6 class="fw-bold mb-3 text-white text-uppercase" style="font-size: 0.85rem; letter-spacing: 1px;">Chính sách mua hàng</h6>
+                <ul class="list-unstyled footer-links">
+                    <li><a href="#" class="text-secondary small">Chính sách bảo hành</a></li>
+                    <li><a href="#" class="text-secondary small">Chính sách đổi trả 1-1</a></li>
+                    <li><a href="#" class="text-secondary small">Phương thức vận chuyển</a></li>
+                    <li><a href="#" class="text-secondary small">Bảo mật thông tin</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <h6 class="fw-bold mb-3 text-white text-uppercase" style="font-size: 0.85rem; letter-spacing: 1px;">Thông tin liên hệ</h6>
+                <p class="mb-2 text-secondary small">
+                    <i class="bi bi-geo-alt-fill text-info me-2"></i>Ninh Kiều, Cần Thơ, Việt Nam
+                </p>
+                <p class="mb-2 text-secondary small">
+                    <i class="bi bi-envelope-fill text-info me-2"></i>support@ltshop.com
+                </p>
+                <p class="mb-3 text-secondary small">
+                    <i class="bi bi-telephone-fill text-info me-2"></i>+84 123 456 789
+                </p>
+
+                <h6 class="fw-bold mb-2 text-white" style="font-size: 0.85rem;">Hỗ trợ thanh toán</h6>
+                <div class="d-flex gap-2 fs-3 text-secondary">
+                    <i class="bi bi-credit-card-2-front" title="Thanh toán thẻ"></i>
+                    <i class="bi bi-paypal" title="Paypal"></i>
+                    <i class="bi bi-wallet2" title="Ví điện tử"></i>
+                </div>
+            </div>
+
+        </div>
+
+        <hr class="border-secondary my-4" style="opacity: 0.2;" />
+
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small text-secondary">
+            <div class="mb-2 mb-md-0">
+                © 2026 <strong>LTShop</strong>. Bản quyền thuộc về LTShop Online.
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <a href="#" class="text-secondary text-decoration-none">Giúp đỡ</a>
+                <span class="opacity-25">|</span>
+                <a href="#" class="text-secondary text-decoration-none">Điều khoản</a>
+                <span class="opacity-25">|</span>
+                <a href="#">
+                    <img src="https://mona.media/wp-content/uploads/2019/11/da-thong-bao-bo-cong-thuong.png" alt="BCT" style="height: 25px; filter: grayscale(1) opacity(0.6);">
+                </a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<style>
+    /* 1. Thiết kế icon mượt mà */
+    .social-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 50%;
+        color: #adb5bd !important;
+        transition: all 0.3s ease;
+        text-decoration: none;
+    }
+
+        .social-icon:hover {
+            background: #00d2ff;
+            color: #fff !important;
+            transform: translateY(-3px);
+        }
+
+    /* 2. Style các Link cột điều hướng */
+    .footer-links li {
+        margin-bottom: 0.75rem;
+    }
+
+        .footer-links li a {
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+            .footer-links li a:hover {
+                color: #fff !important;
+                padding-left: 5px; /* Hiệu ứng đẩy lùi nhẹ */
+            }
+
+    /* Đảm bảo icon liên hệ k bị đè nhảy */
+    footer .bi {
+        transition: transform .2s;
+    }
+</style>

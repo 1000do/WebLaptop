@@ -1,0 +1,55 @@
+﻿@page
+@model LTShop232.Razor.Pages.AdminArea.Staffs.EditModel
+
+<h2>Edit Staff</h2>
+
+<form method="post" enctype="multipart/form-data">
+
+    <input type="hidden" asp-for="Staff.UserId" />
+    <div class="mb-3">
+        <label>Avatar</label>
+        <input type="file" asp-for="Staff.AvatarFile" class="form-control" />
+    </div>
+    <div class="mb-2">
+        <label>Username</label>
+        <input asp-for="Staff.Username" class="form-control" readonly />
+        <span asp-validation-for="Staff.Username" class="text-danger"></span>
+    </div>
+
+    <div class="mb-2">
+        <label>Name</label>
+        <input asp-for="Staff.Name" class="form-control" />
+        <span asp-validation-for="Staff.Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-2">
+        <label>Email</label>
+        <input asp-for="Staff.Email" class="form-control" />
+        <span asp-validation-for="Staff.Email" class="text-danger"></span>
+    </div>
+
+    <div class="mb-2">
+        <label>Phone</label>
+        <input asp-for="Staff.PhoneNumber" class="form-control" />
+        <span asp-validation-for="Staff.PhoneNumber" class="text-danger"></span>
+    </div>
+
+    <div class="form-check mb-3">
+        <input asp-for="Staff.Status" class="form-check-input" />
+        <label class="form-check-label">Active</label>
+    </div>
+
+    <button class="btn btn-success">Update</button>
+    <a href="/AdminArea/Staffs/Index" class="btn btn-secondary">Back</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        function togglePassword() {
+            var input = document.getElementById("password");
+            input.type = input.type === "password" ? "text" : "password";
+        }
+    </script>
+}

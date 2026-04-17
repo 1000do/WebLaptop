@@ -1,0 +1,291 @@
+﻿@page
+@model LTShop232.Razor.Pages.User.LoginModel
+@{
+    ViewData["Title"] = "Đăng nhập | LTShop";
+    Layout = null; // 👈 TẮT LAYOUT CHUNG (Ẩn header và footer của cửa hàng)
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #1d4ed8;
+            --bg-glass: rgba(255, 255, 255, 0.95);
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a, #1e3a8a, #3b82f6);
+            background-size: 300% 300%;
+            animation: gradientShift 10s ease infinite;
+            min-height: 100vh; /* 👈 SỬA THÀNH MIN-HEIGHT ĐỂ TRÁNH TRÀN KHUNG */
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            padding: 20px;
+        }
+
+        @@keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 900px;
+            height: 580px;
+            background: var(--bg-glass);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            display: flex;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Vế trái: Banner Quảng bá thương hiệu */
+        .login-sidebar {
+            flex: 1;
+            background: linear-gradient(rgba(37, 99, 235, 0.8), rgba(30, 58, 138, 0.9)), url('https://picsum.photos/id/1/600/600') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        /* Vế phải: Form tương tác */
+        .login-form-side {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #fff;
+        }
+
+        .form-control {
+            border-radius: 12px;
+            padding: 12px 16px;
+            border: 1px solid #e2e8f0;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+
+            .form-control:focus {
+                border-color: var(--primary);
+                box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+            }
+
+        .btn-login {
+            border-radius: 12px;
+            padding: 12px;
+            font-weight: 600;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border: none;
+            color: white;
+            transition: all 0.3s;
+        }
+
+            .btn-login:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+                color: white;
+            }
+
+        #googleBtn {
+            width: 100% !important;
+            margin-top: 10px;
+        }
+
+            #googleBtn > div {
+                border-radius: 12px !important;
+                overflow: hidden;
+            }
+
+        .register-link a {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+            .register-link a:hover {
+                text-decoration: underline;
+            }
+
+        @@media (max-width: 768px) {
+            .login-sidebar {
+                display: none;
+            }
+
+            .login-container {
+                max-width: 450px;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container" data-aos="zoom-in">
+
+        <div class="login-sidebar">
+            <h2 class="fw-bold mb-3"><i class="bi bi-lightning-charge-fill text-warning me-2"></i>LTShop Online</h2>
+            <p class="opacity-75 mb-4">Mua sắm thiết bị công nghệ đỉnh cao, bảo hành chính hãng và nhiều ưu đãi đang chờ bạn.</p>
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+                <span class="badge bg-white text-dark p-2 rounded-pill shadow-sm">🚀 Ship siêu tốc</span>
+                <span class="badge bg-white text-dark p-2 rounded-pill shadow-sm">🛡 100% Chính hãng</span>
+            </div>
+        </div>
+
+        <div class="login-form-side">
+            <div class="mb-4">
+                <h3 class="fw-bold text-dark mb-1">Chào mừng trở lại!</h3>
+                <p class="text-secondary small">Vui lòng đăng nhập để tiếp tục mua sắm.</p>
+            </div>
+
+            @if (Model.ErrorMessage != null)
+            {
+                <div class="alert alert-danger small p-2 rounded-3 mb-3">
+                    <i class="bi bi-exclamation-circle me-1"></i> @Model.ErrorMessage
+                </div>
+            }
+
+            <form method="post">
+                <div class="mb-3">
+                    <label class="form-label small fw-bold text-secondary">Tên đăng nhập</label>
+                    <input asp-for="Username" class="form-control" placeholder="Tài khoản hoặc Email" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label small fw-bold text-secondary">Mật khẩu</label>
+                    <input asp-for="Password" type="password" class="form-control" placeholder="••••••••" required />
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="rememberMe">
+                        <label class="form-check-label small text-secondary" for="rememberMe">Ghi nhớ</label>
+                    </div>
+                    <a asp-page="/User/ForgotPassword" class="small text-decoration-none text-primary">Quên mật khẩu?</a>
+                </div>
+
+                <div class="d-grid mb-3">
+                    <button type="submit" class="btn btn-login">
+                        Đăng nhập <i class="bi bi-box-arrow-in-right ms-1"></i>
+                    </button>
+                </div>
+            </form>
+
+            <div class="d-flex align-items-center mb-3">
+                <hr class="flex-grow-1 text-secondary opacity-25">
+                <span class="mx-3 text-secondary small">Hoặc</span>
+                <hr class="flex-grow-1 text-secondary opacity-25">
+            </div>
+
+            <div id="googleBtn" class="mb-3"></div>
+
+            <div class="text-center register-link small">
+                Chưa có tài khoản? <a asp-page="/User/Register">Đăng ký ngay</a>
+            </div>
+        </div>
+    </div>
+
+    @if (TempData["LoginSuccess"] != null)
+    {
+        <script>
+            document.addEventListener("DOMContentLoaded", async () => {
+                const overlay = document.createElement('div');
+                overlay.style.cssText = "position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(255,255,255,0.9);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;backdrop-filter:blur(5px);";
+                overlay.innerHTML = `<div class="spinner-border text-primary mb-3"></div><h5 class="fw-bold">Xác thực tài khoản thành công...</h5><span class="text-secondary small">Đang đồng bộ hóa giỏ hàng và dữ liệu của bạn</span>`;
+                document.body.appendChild(overlay);
+
+                if (typeof syncGuestCartToApi === 'function') {
+                    const explicitToken = '@TempData["TempToken"]';
+                    await syncGuestCartToApi(explicitToken);
+                }
+
+                window.location.href = '@Html.Raw(TempData["RedirectUrl"] ?? "/Index")';
+            });
+        </script>
+    }
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://accounts.google.com/gsi/client"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <script>
+        AOS.init({ duration: 800, once: true });
+
+        function handleGoogleLogin(response) {
+            const idToken = response.credential;
+
+            fetch("http://localhost:5257/api/auth/google-login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ idToken: idToken })
+            })
+            .then(res => {
+                if (!res.ok) throw new Error("API login thất bại");
+                return res.json();
+            })
+            .then(data => {
+                if (!data.token) throw new Error("API không trả token");
+
+                const formData = new FormData();
+                formData.append("token", data.token);
+
+                return fetch("/User/Login?handler=GoogleLoginSession", {
+                    method: "POST",
+                    credentials: "include",
+                    body: formData
+                });
+            })
+            .then(res => {
+                if (!res.ok) throw new Error("Tạo session thất bại");
+                window.location.href = "/Index";
+            })
+            .catch(err => {
+                console.error("Google login error:", err);
+                alert("Có lỗi khi đăng nhập Google. Vui lòng thử lại!");
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            google.accounts.id.initialize({
+                client_id: "207287723661-0snls2216uufh9259riot8nvtns9jdkf.apps.googleusercontent.com",
+                callback: handleGoogleLogin
+            });
+
+            google.accounts.id.renderButton(
+                document.getElementById("googleBtn"),
+                { theme: "outline", size: "large", width: "100%", shape: "pill" }
+            );
+
+            google.accounts.id.prompt();
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,133 @@
+﻿@page
+@model LTShop232.Razor.Pages.AdminArea.Orders.IndexModel
+
+@{
+    ViewData["Title"] = "Quản lý đơn hàng";
+}
+
+<h2>📦 Quản lý đơn hàng</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>OrderId</th>
+            <th>Khách hàng</th>
+            <th>Tổng tiền</th>
+            <th>Trạng thái</th>
+            <th>Cập nhật</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Orders)
+        {
+            string statusText = item.Status switch
+            {
+                0 => "Chờ xác nhận",
+                1 => "Đã xác nhận",
+                2 => "Đang vận chuyển",
+                3 => "Đã nhận",
+                4 => "Đã hủy",
+                _ => "Không xác định"
+            };
+
+            string badgeClass = item.Status switch
+            {
+                0 => "bg-warning",
+                1 => "bg-info",
+                2 => "bg-primary",
+                3 => "bg-success",
+                4 => "bg-danger",
+                _ => "bg-secondary"
+            };
+
+            <tr>
+                <td>@item.OrderId</td>
+                <td>@item.ReceiverName</td>
+                <td>@($"{item.TotalPrice:N0}") VNĐ</td>
+
+                <td>
+                    <span class="badge @badgeClass">@statusText</span>
+                </td>
+
+                <td>
+                    <select class="form-control status-dropdown" data-id="@item.OrderId">
+
+                        <option value="0" selected="@(item.Status == 0)">Chờ xác nhận</option>
+
+                        <option value="1"
+                                selected="@(item.Status == 1)"
+                                disabled="@(item.Status != 0)">
+                            Đã xác nhận
+                        </option>
+
+                        <option value="2"
+                                selected="@(item.Status == 2)"
+                                disabled="@(item.Status != 1)">
+                            Đang vận chuyển
+                        </option>
+
+                        <option value="3"
+                                selected="@(item.Status == 3)"
+                                disabled="@(item.Status != 2)">
+                            Đã nhận
+                        </option>
+
+                        <option value="4"
+                                selected="@(item.Status == 4)"
+                                disabled="true">
+                            Đã hủy
+                        </option>
+                    </select>
+
+                    <br />
+
+                    <button class="btn btn-primary update-status-btn"
+                            data-id="@item.OrderId"
+                            @(item.Status == 3 || item.Status == 4 ? "disabled" : "")>
+                        Cập nhật
+                    </button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+    <script>
+        document.querySelectorAll(".update-status-btn").forEach(btn => {
+            btn.addEventListener("click", async function () {
+
+                const orderId = this.getAttribute("data-id");
+                const dropdown = document.querySelector(`.status-dropdown[data-id='${orderId}']`);
+                const status = parseInt(dropdown.value);
+
+                try {
+                    const response = await fetch(`${window.apiUrl}api/Order/${orderId}/status`, {
+                        method: "PUT",
+                        headers: {
+                            "Content-Type": "application/json",
+                         "Authorization": "Bearer " + window.jwtToken
+                        },
+                        body: JSON.stringify({ status })
+                    });
+
+                            if (!response.ok) {
+            const text = await response.text();
+            throw new Error(text);
+        }
+
+                    if (response.ok) {
+                        alert("✅ Cập nhật thành công!");
+                        location.reload();
+                    } else {
+                        alert("❌ " + result.message);
+                    }
+
+                } catch (err) {
+                    console.error(err);
+                    alert("Lỗi gọi API");
+                }
+            });
+        });
+    </script>
+}

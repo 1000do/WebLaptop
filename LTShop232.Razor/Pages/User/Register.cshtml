@@ -1,0 +1,192 @@
+﻿@page
+@model LTShop232.Razor.Pages.User.RegisterModel
+@{
+    ViewData["Title"] = "Đăng ký | LTShop";
+    Layout = null; // 👈 Tắt layout mặc định để không bị thừa thanh Header/Footer
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #1d4ed8;
+            --bg-glass: rgba(255, 255, 255, 0.95);
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a, #1e3a8a, #3b82f6);
+            background-size: 300% 300%;
+            animation: gradientShift 10s ease infinite;
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            padding: 30px 20px;
+        }
+
+        @@keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 500px;
+            background: var(--bg-glass);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            padding: 40px;
+        }
+
+        .form-control {
+            border-radius: 12px;
+            padding: 11px 16px;
+            border: 1px solid #e2e8f0;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+
+            .form-control:focus {
+                border-color: var(--primary);
+                box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+            }
+
+        .btn-register {
+            border-radius: 12px;
+            padding: 12px;
+            font-weight: 600;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border: none;
+            color: white;
+            transition: all 0.3s;
+        }
+
+            .btn-register:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+                color: white;
+            }
+
+        .login-link {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+            .login-link:hover {
+                text-decoration: underline;
+            }
+    </style>
+</head>
+<body>
+
+    <div class="register-container" data-aos="zoom-in">
+
+        <div class="text-center mb-4">
+            <div class="mb-3">
+                <span class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px; font-size: 1.8rem;">
+                    <i class="bi bi-person-plus-fill"></i>
+                </span>
+            </div>
+            <h3 class="fw-bold text-dark mb-1">Tạo tài khoản mới</h3>
+            <p class="text-secondary small">Trở thành thành viên LTShop để nhận nhiều ưu đãi.</p>
+        </div>
+
+        @if (Model.Message != null)
+        {
+            <div class="alert alert-info small p-2 rounded-3 mb-3 d-flex align-items-center">
+                <i class="bi bi-info-circle-fill me-2 fs-5"></i> @Model.Message
+            </div>
+        }
+
+        <form method="post">
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div asp-validation-summary="All" class="alert alert-danger small p-2 rounded-3 mb-3"></div>
+            }
+
+            <div class="mb-3">
+                <label class="form-label small fw-bold text-secondary">Tên đăng nhập <span class="text-danger">*</span></label>
+                <input asp-for="Vm.Username" class="form-control" placeholder="Tài khoản dùng để đăng nhập" required />
+                <span asp-validation-for="Vm.Username" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label small fw-bold text-secondary">Mật khẩu <span class="text-danger">*</span></label>
+                <input asp-for="Vm.Password" type="password" class="form-control" placeholder="••••••••" required />
+                <span asp-validation-for="Vm.Password" class="text-danger small"></span>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label class="form-label small fw-bold text-secondary">Tên hiển thị <span class="text-danger">*</span></label>
+                    <input asp-for="Vm.Name" class="form-control" placeholder="Họ và Tên" required />
+                    <span asp-validation-for="Vm.Name" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label small fw-bold text-secondary">Số điện thoại</label>
+                    <input asp-for="Vm.PhoneNumber" class="form-control" placeholder="03x.xxx.xxxx" />
+                    <span asp-validation-for="Vm.PhoneNumber" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label small fw-bold text-secondary">Địa chỉ Email <span class="text-danger">*</span></label>
+                <input asp-for="Vm.Email" class="form-control" placeholder="email@gmail.com" required />
+                <span asp-validation-for="Vm.Email" class="text-danger small"></span>
+            </div>
+
+            <div class="d-grid mb-3">
+                <button type="submit" class="btn btn-register">
+                    Đăng ký tài khoản <i class="bi bi-check-circle-fill ms-1"></i>
+                </button>
+            </div>
+        </form>
+
+        <hr class="text-secondary opacity-25">
+
+        <div class="text-center mt-3">
+            <span class="text-secondary small">Đã có tài khoản?</span>
+            <a asp-page="/User/Login" class="login-link ms-1">Đăng nhập ngay</a>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/4.0.0/jquery.validate.unobtrusive.min.js"></script>
+
+    <script>
+        AOS.init({ duration: 800, once: true });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Notification Management";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between mb-3">
+        <h3>🔔 Notification Management</h3>
+        <a asp-page="Create" class="btn btn-success">
+            ➕ Create New
+        </a>
+    </div>
+
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Created</th>
+                <th width="120"></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Notifications)
+            {
+                <tr>
+                    <td>@item.NotificationId</td>
+                    <td>@item.Title</td>
+                    <td>@item.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>
+                        <form method="post"
+                              asp-page-handler="Delete"
+                              asp-route-id="@item.NotificationId"
+                              style="display:inline;">
+                            <button class="btn btn-danger btn-sm"
+                                    onclick="return confirm('Delete?')">
+                                Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>

@@ -1,0 +1,119 @@
+﻿@page
+@model LTShop232.Razor.Pages.AdminArea.ProductTypes.IndexModel
+@{
+    ViewData["Title"] = "Product Type Management";
+}
+
+<div class="container-fluid py-4">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">Product Types</h2>
+            <p class="text-muted mb-0">Organize and manage your product types</p>
+        </div>
+
+        <a asp-page="Create" class="btn btn-primary px-4">
+            + Add New Type
+        </a>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 rounded-4 p-3">
+                <small class="text-muted">Total Types</small>
+                <h3 class="fw-bold">@Model.Types.Count</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 rounded-4 p-3">
+                <small class="text-muted">With Description</small>
+                <h3 class="fw-bold">
+                    @Model.Types.Count(x => !string.IsNullOrEmpty(x.TypeDescription))
+                </h3>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 rounded-4 p-3">
+                <small class="text-muted">Without Description</small>
+                <h3 class="fw-bold">
+                    @Model.Types.Count(x => string.IsNullOrEmpty(x.TypeDescription))
+                </h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Table Card -->
+    <div class="card shadow-sm border-0 rounded-4">
+
+        <div class="card-body p-0">
+
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">Type Name</th>
+                        <th>Description</th>
+                        @* <th width="150">Status</th> *@
+                        <th width="150" class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var item in Model.Types)
+                {
+                    <tr>
+                        <td class="ps-4 fw-semibold">
+                            @item.TypeName
+                        </td>
+
+                        <td>
+                            @if (string.IsNullOrEmpty(item.TypeDescription))
+                            {
+                                <span class="text-muted">No description</span>
+                            }
+                            else
+                            {
+                                @item.TypeDescription
+                            }
+                        </td>
+
+                        @* <td> *@
+                        @*     @if (!string.IsNullOrEmpty(item.TypeDescription)) *@
+                        @*     { *@
+                        @*         <span class="badge bg-success-subtle text-success px-3 py-2 rounded-pill"> *@
+                        @*             Active *@
+                        @*         </span> *@
+                        @*     } *@
+                        @*     else *@
+                        @*     { *@
+                        @*         <span class="badge bg-secondary-subtle text-secondary px-3 py-2 rounded-pill"> *@
+                        @*             Incomplete *@
+                        @*         </span> *@
+                        @*     } *@
+                        @* </td> *@
+
+                        <td class="text-center">
+                            <a asp-page="Edit"
+                               asp-route-id="@item.TypeId"
+                               class="btn btn-sm btn-outline-primary me-2">
+                                Edit
+                            </a>
+
+                            <a asp-page="Delete"
+                               asp-route-id="@item.TypeId"
+                               class="btn btn-sm btn-outline-danger">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

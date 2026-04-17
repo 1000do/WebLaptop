@@ -1,0 +1,47 @@
+﻿@page
+@model LTShop232.Razor.Pages.AdminArea.Staffs.CreateModel
+
+<h2>Thêm Staff</h2>
+
+<form method="post" enctype="multipart/form-data">
+    <div class="mb-3">
+        <label>Avatar</label>
+        <input type="file" asp-for="File" class="form-control" />
+    </div>
+
+    <div class="mb-2">
+        <label>Username</label>
+        <input asp-for="Staff.Username" class="form-control" />
+        <span asp-validation-for="Staff.Username" class="text-danger"></span>
+    </div>
+
+    <div class="mb-2">
+        <label>Password</label>
+        <input asp-for="Staff.Password" class="form-control" />
+        <span asp-validation-for="Staff.Password" class="text-danger"></span>
+    </div>
+
+    <div class="mb-2">
+        <label>Name</label>
+        <input asp-for="Staff.Name" class="form-control" />
+        <span asp-validation-for="Staff.Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-2">
+        <label>Email</label>
+        <input asp-for="Staff.Email" class="form-control" />
+        <span asp-validation-for="Staff.Email" class="text-danger"></span>
+    </div>
+
+    <div class="mb-2">
+        <label>Phone</label>
+        <input asp-for="Staff.PhoneNumber" class="form-control" />
+        <span asp-validation-for="Staff.PhoneNumber" class="text-danger"></span>
+    </div>
+
+    <button class="btn btn-success">Create</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

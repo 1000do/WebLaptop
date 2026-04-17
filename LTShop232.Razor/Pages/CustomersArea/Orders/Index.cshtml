@@ -1,0 +1,326 @@
+﻿@page
+@model LTShop232.Razor.Pages.CustomersArea.Orders.IndexModel
+@{
+    ViewData["Title"] = "Lịch sử mua hàng";
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --primary: #6366f1;
+        --primary-soft: #eef2ff;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --danger: #ef4444;
+        --slate-800: #1e293b;
+        --slate-500: #64748b;
+    }
+
+    body {
+        background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        min-height: 100vh;
+    }
+
+    /* Tiêu đề trang */
+    .header-section {
+        opacity: 0; /* Để Anime.js điều khiển */
+        transform: translateY(-20px);
+    }
+
+    .page-title {
+        font-weight: 800;
+        letter-spacing: -1.5px;
+        color: var(--slate-800);
+        position: relative;
+    }
+
+    .title-line {
+        height: 4px;
+        width: 60px;
+        background: var(--primary);
+        border-radius: 10px;
+        margin-top: 8px;
+    }
+
+    /* Style cho Card đơn hàng */
+    .order-item {
+        opacity: 0; /* Cho Anime.js */
+        transform: translateY(30px);
+    }
+
+    .order-card {
+        border: none;
+        border-radius: 28px;
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        overflow: hidden;
+    }
+
+        .order-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.9);
+            border-color: var(--primary);
+        }
+
+    /* Badge trạng thái */
+    .status-badge {
+        padding: 8px 16px;
+        border-radius: 100px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .status-0 {
+        background: #fffbeb;
+        color: #b45309;
+        border: 1px solid #fef3c7;
+    }
+    /* Chờ */
+    .status-1 {
+        background: #ecfdf5;
+        color: #047857;
+        border: 1px solid #d1fae5;
+    }
+    /* Xong */
+    .status-2 {
+        background: #fef2f2;
+        color: #b91c1c;
+        border: 1px solid #fee2e2;
+    }
+    /* Hủy */
+
+    /* Nội dung Card */
+    .label-custom {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--slate-500);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 4px;
+    }
+
+    .value-custom {
+        font-weight: 700;
+        color: var(--slate-800);
+    }
+
+    .price-tag {
+        font-size: 1.6rem;
+        font-weight: 800;
+        color: var(--primary);
+    }
+
+    .btn-detail {
+        background: var(--slate-800);
+        color: white;
+        border: none;
+        padding: 12px 28px;
+        border-radius: 16px;
+        font-weight: 600;
+        transition: 0.3s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+    }
+
+        .btn-detail:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+        }
+
+    /* Empty State */
+    .empty-state {
+        background: white;
+        border-radius: 35px;
+        padding: 60px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+
+    /* Mobile optimization */
+    @@media (max-width: 768px) {
+        .order-card-body {
+            flex-direction: column;
+        }
+
+        .price-section {
+            border-left: none !important;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+    }
+</style>
+
+<div class="container py-5">
+    <div class="header-section mb-5 text-center text-md-start">
+        <h2 class="page-title d-inline-block">
+            <i class="fa-solid fa-receipt me-3 text-primary"></i>Đơn hàng của bạn
+            <div class="title-line mx-auto mx-md-0"></div>
+        </h2>
+    </div>
+
+    @if (Model.Orders != null && Model.Orders.Any())
+    {
+        <div class="row g-4" id="order-container">
+            @{
+                int index = 1;
+            }
+            @foreach (var order in Model.Orders)
+            {
+                <div class="col-lg-6 order-item">
+                    <div class="card order-card p-4 h-100 shadow-sm">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="bg-primary-soft p-3 rounded-4">
+                                    <i class="fa-solid fa-box text-primary fs-4"></i>
+                                </div>
+                                <div>
+                                    <p class="label-custom mb-0">Mã định danh</p>
+                                    <h5 class="fw-bold mb-0 text-dark">
+                                        @{
+                                            string rawId = order.OrderId.ToString();
+                                            string displayId = rawId.Length > 8 ? rawId.Substring(0, 8) : rawId;
+                                        }
+                                        #@displayId.ToUpper()
+                                    </h5>
+                                </div>
+                            </div>
+                            <div class="status-badge status-@order.Status">
+                                <span class="dot">●</span>
+                            @(
+                                                    order.Status == 0 ? "Đang xử lý" :
+                                                    order.Status == 1 ? "Đã xác nhận" :
+                                                    order.Status == 2 ? "Đang giao" :
+                                                    order.Status == 3 ? "Hoàn thành" :
+                                                    order.Status == 4 ? "Đã hủy" :
+                                                    ""
+                                                    )
+                            </div>
+                        </div>
+
+                        <div class="row g-0 order-card-body">
+                            <div class="col-md-7 pe-md-3">
+                                <div class="mb-3">
+                                    <p class="label-custom"><i class="fa-solid fa-map-pin me-1"></i> Địa chỉ nhận hàng</p>
+                                    <p class="value-custom text-truncate">
+                                        @(string.IsNullOrEmpty(order.AddressId) ? "Chưa xác định" : order.AddressId)
+                                    </p>
+                                </div>
+                                <div>
+                                    <p class="label-custom"><i class="fa-solid fa-credit-card me-1"></i> Hình thức</p>
+                                    <p class="value-custom mb-0">
+                                        @switch (order.StatusPayment)
+                                        {
+                                            case 0:
+                                                <span>Tiền mặt (COD)</span>
+                                                break;
+                                            case 1:
+
+                                                <span>Chuyển khoản ngân hàng</span>
+                                                break;
+                                            case 2:
+
+                                                <span>Ví điện tử Online</span>
+                                                break;
+                                            default:
+
+                                                <span>Khác</span>
+                                                break;
+                                        }
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="col-md-5 border-start ps-md-4 price-section">
+                                <p class="label-custom">Tổng cộng (@order.TotalQuantity món)</p>
+                                <div class="price-tag mb-3">@(order.TotalPrice?.ToString("N0"))₫</div>
+                                <p class="text-muted small mb-0">
+                                    <i class="fa-regular fa-calendar-alt me-1"></i> @DateTime.Now.ToString("dd MMM, yyyy")
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-top d-flex justify-content-end">
+                            <a asp-page="/CustomersArea/Orders/OrderDetail"
+                               asp-route-id="@order.OrderId"
+                               asp-route-index="@index"
+                               class="btn-detail">
+                                Xem chi tiết <i class="fa-solid fa-arrow-right-long"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                index++;
+            }
+        </div>
+    }
+    else
+    {
+        <div class="empty-state text-center mx-auto" style="max-width: 600px;">
+            <div class="mb-4">
+                <img src="https://cdn-icons-png.flaticon.com/512/11329/11329060.png" width="120" alt="empty">
+            </div>
+            <h3 class="fw-bold">Hộp thư đơn hàng trống!</h3>
+            <p class="text-muted">Bạn vẫn chưa thực hiện đơn hàng nào. Hãy bắt đầu mua sắm để lấp đầy lịch sử này nhé.</p>
+            <a href="/" class="btn btn-primary rounded-pill px-5 py-3 mt-3 fw-bold">Khám phá sản phẩm</a>
+        </div>
+    }
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // 1. Hiệu ứng tiêu đề
+        anime({
+            targets: '.header-section',
+            translateY: [ -30, 0 ],
+            opacity: [ 0, 1 ],
+            duration: 1000,
+            easing: 'easeOutExpo'
+        });
+
+        // 2. Hiệu ứng Stagger cho từng Card (Lần lượt hiện ra)
+        anime({
+            targets: '.order-item',
+            translateY: [ 50, 0 ],
+            opacity: [ 0, 1 ],
+            delay: anime.stagger(150, {start: 300}), // Mỗi card cách nhau 150ms
+            duration: 1200,
+            easing: 'easeOutElastic(1, .8)'
+        });
+
+        // 3. Hiệu ứng Hover cho nút bấm (Anime.js kết hợp CSS)
+        const buttons = document.querySelectorAll('.btn-detail');
+        buttons.forEach(btn => {
+            btn.addEventListener('mouseenter', () => {
+                anime({
+                    targets: btn.querySelector('i'),
+                    translateX: 5,
+                    duration: 300,
+                    easing: 'easeInOutQuad'
+                });
+            });
+            btn.addEventListener('mouseleave', () => {
+                anime({
+                    targets: btn.querySelector('i'),
+                    translateX: 0,
+                    duration: 300,
+                    easing: 'easeInOutQuad'
+                });
+            });
+        });
+    });
+</script>

@@ -1,0 +1,317 @@
+﻿@page
+@model IndexModel
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-3 border-end">
+            @if (TempData["Toast"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show">
+                    @TempData["Toast"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+            <form method="post" asp-page-handler="Save" enctype="multipart/form-data" id="productForm">
+                <input type="hidden" class="form-control" asp-for="Form.ProductId" />
+
+                <label class="form-label" asp-for="Form.CategoryId">Danh mục</label>
+                <select class="form-select" asp-for="Form.CategoryId" id="categorySelect" onchange="handleAddNew(this, '/AdminArea/Categories/Index')">
+                    @foreach (var c in Model.Categories)
+                    {
+                        <option value="@c.Id">@c.Name</option>
+                    }
+                    <option value="-1" class="text-primary fw-bold">➕ Thêm danh mục mới...</option>
+                </select>
+
+                <label class="form-label mt-2">Hình ảnh</label>
+                <!-- Input File -->
+                <input type="file" id="imageInput" name="Form.NewImages" class="form-control" multiple accept="image/*" />
+
+                <input type="hidden" asp-for="Form.MainImageKey" id="mainImageInput" />
+                <div id="deletedImagesContainer"></div>
+
+                <!-- Preview Area -->
+                <div id="imagePreviewArea" class="row mt-2 g-2"></div>
+
+                <label class="form-label" asp-for="Form.Name">Tên sản phẩm</label>
+                <input class="form-control" asp-for="Form.Name" placeholder="Tên sản phẩm" />
+                <span asp-validation-for="Form.Name"></span>
+
+                <label class="form-label" asp-for="Form.Description">Mô tả</label>
+                <input class="form-control" asp-for="Form.Description" placeholder="Mô tả sản phẩm" />
+
+                <label class="form-label" asp-for="Form.Company">Hãng</label>
+                <input class="form-control" asp-for="Form.Company" placeholder="Hãng sản xuất" />
+
+                <label class="form-label" asp-for="Form.Stock">Số lượng</label>
+                <input class="form-control" asp-for="Form.Stock" />
+
+                <label class="form-label" asp-for="Form.Price">Giá</label>
+                <input class="form-control" asp-for="Form.Price" />
+
+                <label class="form-label" asp-for="Form.Discount">Giảm giá (%)</label>
+                <input class="form-control" asp-for="Form.Discount" />
+
+                <label class="form-label" asp-for="Form.TypeId">Nhu cầu</label>
+                <select class="form-select" asp-for="Form.TypeId" onchange="handleAddNew(this, '/AdminArea/ProductTypes/Index')">
+                    <option value="">-- Chọn nhu cầu --</option>
+                    @foreach (var t in Model.Types)
+                    {
+                        <option value="@t.Id">@t.Name</option>
+                    }
+                    <option value="-1" class="text-primary fw-bold">➕ Thêm nhu cầu mới...</option>
+                </select>
+
+                <div id="cpuBlock">
+                    <label class="form-label" asp-for="Form.CpuId">Hiệu năng</label>
+                    <select class="form-select" asp-for="Form.CpuId" onchange="handleAddNew(this, '/AdminArea/Cpus/Index')">
+                        <option value="">-- Chọn CPU --</option>
+                        @foreach (var cpu in Model.Cpus)
+                        {
+                            <option value="@cpu.Id">@cpu.Name</option>
+                        }
+                        <option value="-1" class="text-primary fw-bold">➕ Thêm CPU mới...</option>
+                    </select>
+                </div>
+
+                <label class="form-label" asp-for="Form.ColorId">Màu sắc</label>
+                <select class="form-select" asp-for="Form.ColorId" onchange="handleAddNew(this, '/AdminArea/Colors/Index')">
+                    <option value="">-- Chọn màu --</option>
+                    @foreach (var color in Model.Colors)
+                    {
+                        <option value="@color.Id"> @color.Name</option>
+                    }
+                    <option value="-1" class="text-primary fw-bold">➕ Thêm màu mới...</option>
+                </select>
+
+                <button class="btn btn-primary w-100 mt-3" type="submit">Save</button>
+            </form>
+        </div>
+
+        <div class="col-md-9 p-3">
+            <input type="text" class="form-control mb-2" placeholder="Search product..." onkeyup="filterTable(this.value)" />
+            <div class="table-responsive" style="height: 85vh; overflow-y: auto;">
+                <table class="table table-striped table-bordered align-middle">
+                    <thead class="sticky-top bg-white">
+                        <tr>
+                            <th>Images</th>
+                            <th>Category</th>
+                            <th>Name</th>
+                            <th>Stock</th>
+                            <th>Price</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productTable">
+                        @foreach (var p in Model.Products)
+                        {
+                            <tr>
+                                <td style="width:90px">
+                                    <img src="@(p.MainImage ?? "/images/no-image.png")" class="img-thumbnail" style="width:80px;height:80px;object-fit:cover" />
+                                </td>
+                                <td>@p.CategoryName</td>
+                                <td class="name">@p.Name</td>
+                                <td>@p.Stock</td>
+                                <td>@p.Price.ToString("C")</td>
+                                <td>
+                                    <a asp-page="./Index" asp-route-editId="@p.ProductId" class="btn btn-sm btn-warning">Edit</a>
+                                    <form method="post" asp-page-handler="Delete" asp-route-id="@p.ProductId" class="d-inline" onsubmit="return confirm('Delete product?')">
+                                        <button class="btn btn-sm btn-danger" type="submit">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .image-wrapper {
+        position: relative;
+        width: 100px;
+        height: 100px;
+        cursor: pointer;
+        border: 2px solid #ddd;
+        border-radius: 4px;
+        overflow: hidden;
+    }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .image-wrapper.main {
+            border-color: #0d6efd;
+        }
+
+    .main-badge {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: #0d6efd;
+        color: white;
+        font-size: 10px;
+        text-align: center;
+        display: none;
+    }
+
+    .image-wrapper.main .main-badge {
+        display: block;
+    }
+
+    .btn-close-img {
+        position: absolute;
+        top: 0;
+        right: 0;
+        background: red;
+        color: white;
+        width: 20px;
+        height: 20px;
+        text-align: center;
+        line-height: 20px;
+        font-size: 12px;
+        cursor: pointer;
+    }
+</style>
+
+<script>
+
+    function handleAddNew(selectElement, redirectUrl) {
+        if (selectElement.value === "-1") {
+            // Trả về option mặc định (option đầu tiên) để tránh lỗi Validate Form nếu user ấn Back trình duyệt
+            selectElement.value = selectElement.options[0].value;
+            // Chuyển hướng sang trang thêm mới
+            window.location.href = redirectUrl;
+        }
+    }
+
+    let currentFiles = [];
+    let oldImages = [];
+    let mainKey = "";
+
+    @if (Model.Form.ExistingImages != null)
+    {
+                foreach (var img in Model.Form.ExistingImages)
+                {
+                            @:oldImages.push("@img");
+                }
+    }
+
+    const fileInput = document.getElementById("imageInput");
+    const previewArea = document.getElementById("imagePreviewArea");
+    const deletedContainer = document.getElementById("deletedImagesContainer");
+    const mainImageInput = document.getElementById("mainImageInput");
+    const form = document.getElementById("productForm");
+
+
+
+    document.addEventListener("DOMContentLoaded", () => {
+        renderGallery();
+        // Auto select main nếu có ảnh cũ
+        if(oldImages.length > 0) setMain("old-0");
+    });
+
+    // 1. Xử lý khi chọn file (Đã tối ưu để tránh Crash)
+    fileInput.addEventListener("change", (e) => {
+        const files = Array.from(e.target.files || []);
+        if (files.length === 0) return;
+
+        // Thêm vào mảng
+        currentFiles = [...currentFiles, ...files];
+
+        // Auto select main nếu chưa có
+        if (!mainKey && currentFiles.length > 0) setMain("new-0");
+
+        // Sử dụng setTimeout để tách việc render ra khỏi sự kiện change
+        // Giúp trình duyệt không bị đơ khi xử lý file nặng
+        setTimeout(() => {
+            renderGallery();
+        }, 10);
+    });
+
+    // 2. Cập nhật input file trước khi submit
+    form.addEventListener("submit", (e) => {
+        const dt = new DataTransfer();
+        currentFiles.forEach(file => dt.items.add(file));
+        fileInput.files = dt.files;
+    });
+
+    function renderGallery() {
+        let html = "";
+
+        // Render Ảnh Cũ
+        oldImages.forEach((url, index) => {
+            const key = `old-${index}`;
+            const activeClass = mainKey === key ? "main" : "";
+            html += `
+                <div class="col-auto">
+                    <div class="image-wrapper ${activeClass}" onclick="setMain('${key}')">
+                        <img src="${url}" />
+                        <div class="btn-close-img" onclick="removeOldImage(${index}, event)">x</div>
+                        <div class="main-badge">MAIN</div>
+                    </div>
+                </div>`;
+        });
+
+        // Render Ảnh Mới
+        currentFiles.forEach((file, index) => {
+            const key = `new-${index}`;
+            const activeClass = mainKey === key ? "main" : "";
+            // URL.createObjectURL rất nhẹ, không gây crash như FileReader
+            const url = URL.createObjectURL(file);
+
+            html += `
+                <div class="col-auto">
+                    <div class="image-wrapper ${activeClass}" onclick="setMain('${key}')">
+                        <img src="${url}" />
+                        <div class="btn-close-img" onclick="removeNewImage(${index}, event)">x</div>
+                        <div class="main-badge">MAIN</div>
+                    </div>
+                </div>`;
+        });
+
+        previewArea.innerHTML = html;
+    }
+
+    function setMain(key) {
+        mainKey = key;
+        mainImageInput.value = key;
+        renderGallery();
+    }
+
+    function removeNewImage(index, e) {
+        e.stopPropagation();
+        currentFiles.splice(index, 1);
+        if (mainKey === `new-${index}`) mainKey = "";
+        // Logic reset main đơn giản
+        if (!mainKey && (oldImages.length > 0 || currentFiles.length > 0)) {
+             mainKey = oldImages.length > 0 ? "old-0" : "new-0";
+        }
+        renderGallery();
+    }
+
+    function removeOldImage(index, e) {
+        e.stopPropagation();
+        const url = oldImages[index];
+
+        // Tạo input hidden báo xóa
+        const input = document.createElement("input");
+        input.type = "hidden";
+        input.name = "Form.RemoveImages";
+        input.value = url;
+        deletedContainer.appendChild(input);
+
+        oldImages.splice(index, 1);
+
+        if (mainKey === `old-${index}`) mainKey = "";
+        if (!mainKey && (oldImages.length > 0 || currentFiles.length > 0)) {
+             mainKey = oldImages.length > 0 ? "old-0" : "new-0";
+        }
+        renderGallery();
+    }
+</script>

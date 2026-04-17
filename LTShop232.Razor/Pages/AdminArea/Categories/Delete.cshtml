@@ -1,0 +1,45 @@
+﻿@page "{id:int}"
+@model LTShop232.Razor.Pages.AdminArea.Categories.DeleteModel
+@{
+    ViewData["Title"] = "Delete Category";
+}
+<div class="container-fluid py-4">
+
+    <div class="card shadow-sm border-0 rounded-4">
+        <div class="card-body p-4">
+
+            <h3 class="fw-bold text-danger mb-4">
+                Delete Category
+            </h3>
+
+            <div class="mb-4">
+                <p class="mb-1">
+                    <strong>ID:</strong> @Model.Category.Id
+                </p>
+                <p class="mb-0">
+                    <strong>Name:</strong> @Model.Category.Name
+                </p>
+            </div>
+
+            <form method="post">
+
+                <input type="hidden" asp-for="Category.Id" />
+
+                <div class="d-flex gap-2">
+                    <button type="submit"
+                            class="btn btn-danger px-4">
+                        Delete
+                    </button>
+
+                    <a asp-page="Index"
+                       class="btn btn-outline-secondary px-4">
+                        Cancel
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>

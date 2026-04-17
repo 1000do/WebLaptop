@@ -1,0 +1,45 @@
+﻿@page
+@model LTShop232.Razor.Pages.AdminArea.Staffs.IndexModel
+
+<h2>Danh sách Staff</h2>
+
+<a class="btn btn-primary mb-3" href="/AdminArea/Staffs/Create">+ Thêm Staff</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Avatar</th>
+            <th>Username</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Staffs)
+        {
+            <tr>
+                <td>
+                    @if (!string.IsNullOrEmpty(item.Avatar))
+                    {
+                        <img src="@item.Avatar" width="60" height="60" style="object-fit:cover; border-radius:50%;" />
+                    }
+                    else
+                    {
+                        <span>No Image</span>
+                    }
+                </td>
+
+                <td>@item.Username</td>
+                <td>@item.Name</td>
+                <td>@item.Email</td>
+                <td>@item.PhoneNumber</td>
+                <td>
+                    <a class="btn btn-warning btn-sm" href="/AdminArea/Staffs/Edit?id=@item.UserId">Edit</a>
+                    <a class="btn btn-danger btn-sm" href="/AdminArea/Staffs/Delete?id=@item.UserId">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

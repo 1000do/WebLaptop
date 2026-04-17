@@ -1,0 +1,46 @@
+﻿@page "{id:int}"
+@model LTShop232.Razor.Pages.AdminArea.Cpus.DeleteModel
+@{
+    ViewData["Title"] = "Delete CPU";
+}
+
+<div class="container-fluid py-4">
+
+    <div class="card shadow-sm border-0 rounded-4">
+        <div class="card-body p-4">
+
+            <h3 class="fw-bold text-danger mb-4">
+                Delete CPU
+            </h3>
+
+            <div class="mb-4">
+                <p class="mb-1">
+                    <strong>ID:</strong> @Model.Cpu.CpuId
+                </p>
+                <p class="mb-0">
+                    <strong>Name:</strong> @Model.Cpu.CpuName
+                </p>
+            </div>
+
+            <form method="post">
+
+                <input type="hidden" asp-for="Cpu.CpuId" />
+
+                <div class="d-flex gap-2">
+                    <button type="submit"
+                            class="btn btn-danger px-4">
+                        Delete
+                    </button>
+
+                    <a asp-page="Index"
+                       class="btn btn-outline-secondary px-4">
+                        Cancel
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>

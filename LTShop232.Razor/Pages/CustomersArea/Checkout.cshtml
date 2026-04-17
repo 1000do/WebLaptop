@@ -1,0 +1,249 @@
+﻿@page
+@model CheckoutModel
+@{
+    ViewData["Title"] = "Thanh toán | LTShop";
+}
+
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+<style>
+    body {
+        background: linear-gradient(135deg,#eef2ff,#f8fafc);
+    }
+
+    .checkout-wrapper {
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    .checkout-card {
+        border-radius: 20px;
+        border: none;
+        background: white;
+        transition: 0.3s ease;
+    }
+
+        .checkout-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+        }
+
+    .section-title {
+        font-weight: 600;
+        font-size: 20px;
+        margin-bottom: 20px;
+        color: #2563eb;
+    }
+
+    .form-control, .form-select {
+        border-radius: 12px;
+        padding: 12px;
+        border: 1px solid #e5e7eb;
+    }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+        }
+
+    .payment-box {
+        background: #f1f5f9;
+        padding: 15px;
+        border-radius: 14px;
+        border: 1px solid transparent;
+    }
+
+        .payment-box.is-invalid {
+            border-color: #dc2626;
+        }
+
+    .order-item {
+        padding: 12px 0;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+    .product-thumb {
+        width: 65px;
+        height: 65px;
+        object-fit: cover;
+        border-radius: 12px;
+        border: 1px solid #eee;
+        transition: 0.3s ease;
+    }
+
+        .product-thumb:hover {
+            transform: scale(1.08);
+        }
+
+    .total-box {
+        background: #f9fafb;
+        padding: 15px;
+        border-radius: 14px;
+    }
+
+    .total-price {
+        font-size: 22px;
+        color: #dc2626;
+        font-weight: bold;
+    }
+
+    .btn-order {
+        border-radius: 14px;
+        padding: 14px;
+        font-weight: 600;
+        background: linear-gradient(90deg,#2563eb,#1d4ed8);
+        border: none;
+        color: white;
+        transition: 0.3s ease;
+    }
+
+        .btn-order:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 25px rgba(37,99,235,0.4);
+            color: white;
+        }
+
+    .validation-summary-errors {
+        color: #dc2626;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+</style>
+
+<div class="container py-5 checkout-wrapper">
+    <form method="post" id="checkoutForm">
+        <div class="row g-4">
+
+            <div class="col-lg-8" data-aos="fade-right">
+                <div class="card checkout-card shadow-sm p-4">
+
+                    <div class="section-title">🚚 Thông tin giao hàng</div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Họ và tên</label>
+                        <input asp-for="Checkout.FullName" class="form-control" readonly />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Số điện thoại <span class="text-danger">*</span></label>
+                        <input asp-for="Checkout.PhoneNumber" class="form-control" placeholder="Nhập số điện thoại nhận hàng" />
+                        <span asp-validation-for="Checkout.PhoneNumber" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        @if (Model.AddressList == null || !Model.AddressList.Any())
+                        {
+                            <label class="form-label fw-bold">Địa chỉ giao hàng <span class="text-danger">*</span></label>
+                            <div class="alert alert-warning d-flex align-items-center justify-content-between p-3" style="border-radius: 12px;">
+                                <div>
+                                    <i class="bi bi-exclamation-circle-fill me-2 fs-5"></i>
+                                    Bạn chưa có địa chỉ giao hàng trong hệ thống.
+                                </div>
+                                <a asp-page="/User/Address" class="btn btn-sm btn-dark rounded-pill px-3">
+                                    <i class="bi bi-plus-circle me-1"></i> Thêm địa chỉ
+                                </a>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <label class="form-label fw-bold mb-0">Địa chỉ giao hàng <span class="text-danger">*</span></label>
+                                <a asp-page="/User/Address" class="text-decoration-none small fw-bold text-primary">
+                                    <i class="bi bi-gear-fill me-1"></i> Quản lý địa chỉ
+                                </a>
+                            </div>
+
+                            <select asp-for="Checkout.AddressId" class="form-select">
+                                <option value="">-- Chọn địa chỉ nhận hàng --</option>
+                                @foreach (var address in Model.AddressList)
+                                {
+                                    <option value="@address.AddressId">@address.DetailAddress</option>
+                                }
+                            </select>
+                            <span asp-validation-for="Checkout.AddressId" class="text-danger small"></span>
+                        }
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Ghi chú đơn hàng</label>
+                        <textarea asp-for="Checkout.Note" class="form-control" rows="2" placeholder="Lưu ý cho người bán (thời gian giao hàng, hướng dẫn tìm đường...)..."></textarea>
+                    </div>
+
+                    <div class="section-title mt-4">💳 Phương thức thanh toán <span class="text-danger">*</span></div>
+                    <div class="payment-box">
+                        <div class="form-check mb-2">
+                            <input type="radio" asp-for="Checkout.PaymentMethod" value="0" id="cod" />
+                            <label for="cod">Thanh toán khi nhận hàng (COD)</label>
+                        </div>
+                        <div class="form-check">
+                            <input type="radio" asp-for="Checkout.PaymentMethod" value="1" id="vnpay" />
+                            <label for="vnpay">Thanh toán VNPay</label>
+                        </div>
+                        <span asp-validation-for="Checkout.PaymentMethod" class="text-danger small"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4" data-aos="fade-left">
+                <div class="card checkout-card shadow-sm p-4">
+                    <div class="section-title">🛍 Sản phẩm (@(Model.Checkout.Cart.Items?.Count ?? 0))</div>
+
+                    @if (Model.Checkout.Cart.Items != null && Model.Checkout.Cart.Items.Any())
+                    {
+                        <div class="order-items-list" style="max-height: 400px; overflow-y: auto;">
+                            @foreach (var item in Model.Checkout.Cart.Items)
+                            {
+                                <div class="order-item d-flex justify-content-between align-items-center">
+                                    <div class="d-flex align-items-center">
+                                        <img src="@item.ProductImage" class="product-thumb me-3" alt="@item.ProductName" />
+                                        <div>
+                                            <div class="fw-semibold text-truncate" style="max-width: 150px;">@item.ProductName</div>
+                                            <small class="text-muted">SL: @item.Quantity</small>
+                                        </div>
+                                    </div>
+                                    <div class="fw-semibold text-danger">@item.TotalPrice.ToString("N0") ₫</div>
+                                </div>
+                            }
+                        </div>
+
+                        <div class="total-box mt-3">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold">Thành tiền:</span>
+                                <span class="total-price">@Model.Checkout.Cart.TotalPrice.ToString("N0") ₫</span>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-3 mt-4">
+                            <button type="submit" class="btn btn-order">XÁC NHẬN ĐẶT HÀNG</button>
+                            <a asp-page="/CustomersArea/Cart" class="btn btn-light border-0 py-2 text-muted" style="border-radius:12px">
+                                ⬅ Quay lại giỏ hàng
+                            </a>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="empty-cart py-5 text-center text-muted">
+                            <i class="bi bi-cart-x fs-1 d-block mb-2"></i>
+                            <p>Giỏ hàng của bạn đang trống</p>
+                            <a href="/" class="btn btn-primary btn-sm rounded-pill px-3 mt-2">Tiếp tục mua sắm</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 900, once: true });
+
+        // Tự động tắt viền đỏ validate của payment khi đã có sự thay đổi radio
+        $('input[name="Checkout.PaymentMethod"]').on('change', function() {
+            $(this).closest('.payment-box').css('border-color', 'transparent');
+        });
+    </script>
+}

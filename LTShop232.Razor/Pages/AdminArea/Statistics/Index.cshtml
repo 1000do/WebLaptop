@@ -1,0 +1,189 @@
+﻿@page
+@model LTShop232.Razor.Pages.AdminArea.Statistics.IndexModel
+@{
+    Layout = "../Shared/_AdminLayout";
+}
+
+<div class="container-fluid py-4">
+
+    <h3 class="fw-bold mb-4">Revenue Insights - @Model.Year</h3>
+
+    <!-- FILTER -->
+    <form method="get" class="d-flex align-items-center gap-2 mb-4">
+        <input type="number"
+               name="year"
+               value="@Model.Year"
+               class="form-control w-auto" />
+
+        <button class="btn btn-primary">Apply</button>
+
+        <button type="button"
+                onclick="exportExcel()"
+                class="btn btn-outline-secondary">
+            Export Excel
+        </button>
+    </form>
+
+    <!-- REVENUE + TOP PRODUCTS -->
+    <div class="row">
+
+        <!-- Chart -->
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow-sm p-4 h-100">
+                <h5 class="mb-3">Revenue Trends</h5>
+                <canvas id="revenueChart" height="120"></canvas>
+            </div>
+        </div>
+
+        <!-- Top Products -->
+        <div class="col-lg-3 mb-4">
+            <div class="card shadow-sm p-4 h-100">
+                <h5 class="mb-3">Top Products</h5>
+
+                @if (Model.TopProducts.Any())
+                {
+                    @foreach (var item in Model.TopProducts)
+                    {
+                        <div class="d-flex justify-content-between mb-3 border-bottom pb-2">
+                            <div>
+                                <div class="fw-semibold">
+                                    @item.ProductName
+                                </div>
+                                <small class="text-muted">
+                                    @item.QuantitySold sales
+                                </small>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="text-muted">No data</div>
+                }
+            </div>
+        </div>
+        <!-- Top Customers -->
+        <div class="col-lg-3 mb-4">
+            <div class="card shadow-sm p-4 h-100">
+                <h5 class="mb-3">Top Customers</h5>
+
+                @if (Model.TopCustomers.Any())
+                {
+                    @foreach (var item in Model.TopCustomers)
+                    {
+                        <div class="d-flex justify-content-between mb-3 border-bottom pb-2">
+                            <div>
+                                <div class="fw-semibold">
+                                    @item.Name
+                                </div>
+
+                                <small class="text-muted">
+                                    @item.OrderCount orders
+                                </small>
+                            </div>
+
+                            <div class="text-success fw-semibold">
+                                @item.TotalSpent.ToString("N0") đ
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="text-muted">No data</div>
+                }
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script>
+                   document.addEventListener("DOMContentLoaded", function () {
+
+            var revenueData = @Html.Raw(
+            System.Text.Json.JsonSerializer.Serialize(Model.Revenues)
+        );
+
+            console.log(revenueData); // kiểm tra thử
+
+            const labels = revenueData.map(x => "Tháng " + x.Month);
+            const data = revenueData.map(x => x.Revenue);
+
+            const ctx = document.getElementById("revenueChart");
+
+            new Chart(ctx, {
+                type: "line",
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: "Revenue (VNĐ)",
+                        data: data,
+                        borderWidth: 2,
+                        tension: 0.3,
+                        pointRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function (value) {
+                                    return value.toLocaleString();
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: function (context) {
+                                    return context.raw.toLocaleString() + " VNĐ";
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+        });
+                    async function exportExcel() {
+
+            if (!window.jwtToken) {
+                alert("Please login first.");
+                return;
+            }
+
+            const year = document.querySelector("input[name='year']").value;
+
+            const response = await fetch(
+                window.apiUrl + "api/statistic/export/" + year,
+                {
+                    method: "GET",
+                    headers: {
+                        "Authorization": "Bearer " + window.jwtToken
+                    }
+                });
+
+            if (!response.ok) {
+                alert("Export failed!");
+                return;
+            }
+
+            const blob = await response.blob();
+            const url = window.URL.createObjectURL(blob);
+
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "Revenue_" + year + ".xlsx";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+        }
+        </script>
+}
+}

@@ -1,0 +1,143 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+/* ===== Notification Layout ===== */
+
+.notify-container {
+    max-width: 850px;
+    margin: 50px auto;
+    padding: 0 15px;
+}
+
+.notify-header h2 {
+    font-weight: 700;
+}
+
+.notify-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* ===== Card ===== */
+
+.notify-card {
+    display: flex;
+    gap: 18px;
+    padding: 20px;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+    transition: 0.3s ease;
+}
+
+    .notify-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .notify-card.unread {
+        border-left: 5px solid #0d6efd;
+        background: #f5f9ff;
+    }
+
+/* ===== Icon ===== */
+
+.notify-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #007bff, #00c6ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 18px;
+}
+
+/* ===== Body ===== */
+
+.notify-body {
+    flex: 1;
+}
+
+.notify-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.notify-time {
+    font-size: 0.8rem;
+    color: #999;
+}
+
+.notify-message {
+    font-size: 0.95rem;
+    color: #555;
+}
+
+/* ===== Buttons ===== */
+
+.notify-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-soft-primary {
+    background-color: rgba(13, 110, 253, 0.1);
+    color: #0d6efd;
+    border: none;
+}
+
+    .btn-soft-primary:hover {
+        background-color: #0d6efd;
+        color: white;
+    }
+
+.btn-soft-danger {
+    background-color: rgba(220, 53, 69, 0.1);
+    color: #dc3545;
+    border: none;
+}
+
+    .btn-soft-danger:hover {
+        background-color: #dc3545;
+        color: white;
+    }
+
+/* ===== Empty State ===== */
+
+.empty-state {
+    text-align: center;
+    padding: 60px 0;
+    color: #aaa;
+}

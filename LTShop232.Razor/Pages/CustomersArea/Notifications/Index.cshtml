@@ -1,0 +1,81 @@
+﻿@page
+@model LTShop232.Razor.Pages.CustomersArea.Notifications.IndexModel
+@{
+    ViewData["Title"] = "My Notifications";
+}
+
+<div class="notify-container">
+
+    <!-- TITLE -->
+    <div class="notify-header text-center mb-5">
+        <h2 class="fw-bold">🔔 My Notifications</h2>
+        <p class="text-muted">All your recent updates in one place</p>
+    </div>
+
+    <!-- LIST -->
+    <div class="notify-list">
+
+        @if (!Model.Notifications.Any())
+        {
+            <div class="empty-state">
+                <i class="bi bi-bell fs-1"></i>
+                <p>No notifications yet</p>
+            </div>
+        }
+        else
+        {
+            @foreach (var n in Model.Notifications.OrderByDescending(x => x.CreatedAt))
+            {
+                <div class="notify-card @(n.IsRead ? "" : "unread")">
+
+                    <div class="notify-left">
+                        <div class="notify-icon">
+                            <i class="bi bi-bell-fill"></i>
+                        </div>
+                    </div>
+
+                    <div class="notify-body">
+
+                        <div class="notify-top">
+                            <h6 class="mb-1">@n.Title</h6>
+                            <span class="notify-time">
+                                @n.CreatedAt.ToString("dd/MM/yyyy HH:mm")
+                            </span>
+                        </div>
+
+                        <p class="notify-message mb-2">
+                            @n.Message
+                        </p>
+
+                        <div class="notify-actions">
+
+                            @if (!n.IsRead)
+                            {
+                                <form method="post"
+                                      asp-page-handler="Read"
+                                      asp-route-id="@n.NotificationId">
+                                    <button class="btn btn-sm btn-soft-primary">
+                                        Mark as read
+                                    </button>
+                                </form>
+                            }
+
+                            <form method="post"
+                                  asp-page-handler="Delete"
+                                  asp-route-id="@n.NotificationId"
+                                  onsubmit="return confirm('Delete this notification?');">
+                                <button class="btn btn-sm btn-soft-danger">
+                                    Delete
+                                </button>
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+        }
+
+    </div>
+</div>

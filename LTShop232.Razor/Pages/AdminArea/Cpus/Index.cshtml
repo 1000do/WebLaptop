@@ -1,0 +1,77 @@
+﻿@page
+@model LTShop232.Razor.Pages.AdminArea.Cpus.IndexModel
+@{
+    ViewData["Title"] = "CPU Management";
+}
+
+
+<div class="container-fluid py-4">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">CPUs</h2>
+            <p class="text-muted mb-0">Manage processor options</p>
+        </div>
+
+        <a asp-page="Create" class="btn btn-primary px-4">
+            + Add New CPU
+        </a>
+    </div>
+
+    <!-- Stats -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 rounded-4 p-3">
+                <small class="text-muted">Total CPUs</small>
+                <h3 class="fw-bold">@Model.Cpus.Count</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Table -->
+    <div class="card shadow-sm border-0 rounded-4">
+        <div class="card-body p-0">
+
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">ID</th>
+                        <th>CPU Name</th>
+                        <th width="180" class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Cpus)
+                    {
+                        <tr>
+                            <td class="ps-4">@item.CpuId</td>
+
+                            <td class="fw-semibold">
+                                @item.CpuName
+                            </td>
+
+                            <td class="text-center">
+
+                                <a asp-page="Edit"
+                                   asp-route-id="@item.CpuId"
+                                   class="btn btn-sm btn-outline-primary me-2">
+                                    Edit
+                                </a>
+
+                                <a asp-page="Delete"
+                                   asp-route-id="@item.CpuId"
+                                   class="btn btn-sm btn-outline-danger">
+                                    Delete
+                                </a>
+
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</div>

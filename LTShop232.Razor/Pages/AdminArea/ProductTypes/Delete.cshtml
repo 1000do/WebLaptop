@@ -1,0 +1,55 @@
+﻿@page "{id:int}"
+@model LTShop232.Razor.Pages.AdminArea.ProductTypes.DeleteModel
+@{
+    ViewData["Title"] = "Delete Product Type";
+}
+
+<div class="container-fluid py-4">
+
+    <div class="card shadow-sm border-0 rounded-4">
+        <div class="card-body p-4">
+
+            <h3 class="fw-bold text-danger mb-4">
+                Delete Product Type
+            </h3>
+
+            <div class="mb-4">
+                <p class="mb-1">
+                    <strong>Name:</strong> @Model.Type.TypeName
+                </p>
+
+                <p class="mb-0">
+                    <strong>Description:</strong>
+                    @if (string.IsNullOrEmpty(Model.Type.TypeDescription))
+                    {
+                        <span class="text-muted">No description</span>
+                    }
+                    else
+                    {
+                        @Model.Type.TypeDescription
+                    }
+                </p>
+            </div>
+
+            <form method="post">
+
+                <input type="hidden" asp-for="Type.TypeId" />
+
+                <div class="d-flex gap-2">
+                    <button type="submit"
+                            class="btn btn-danger px-4">
+                        Delete
+                    </button>
+
+                    <a asp-page="Index"
+                       class="btn btn-outline-secondary px-4">
+                        Cancel
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>

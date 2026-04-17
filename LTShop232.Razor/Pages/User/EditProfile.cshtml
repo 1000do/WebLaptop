@@ -1,0 +1,97 @@
+﻿@page
+@model LTShop232.Razor.Pages.User.EditProfileModel
+@{
+    ViewData["Title"] = "Chỉnh sửa thông tin cá nhân";
+}
+
+<div class="container mt-4">
+    <section class="mb-5">
+        <h4 class="mb-4">✏️ Chỉnh sửa thông tin cá nhân</h4>
+
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <form method="post" enctype="multipart/form-data">
+                    <div asp-validation-summary="All" class="text-danger"></div>
+                    <input type="hidden" asp-for="Form.UserId" />
+
+                    <!-- Avatar hiện tại + Upload mới -->
+                    <div class="mb-4 text-center">
+                        <label class="form-label fw-medium d-block mb-2">
+                            Ảnh đại diện
+                        </label>
+
+                        @if (!string.IsNullOrEmpty(Model.Form.Avatar))
+                        {
+                            <img src="@Model.Form.Avatar"
+                                 alt="Avatar hiện tại"
+                                 class="rounded-circle shadow mb-3"
+                                 style="width: 120px; height: 120px; object-fit: cover; border: 3px solid #dee2e6;" />
+                        }
+                        else
+                        {
+                            <div class="mb-3">
+                                <img src="https://via.placeholder.com/120?text=Avatar"
+                                     alt="Avatar mặc định"
+                                     class="rounded-circle shadow"
+                                     style="width: 120px; height: 120px; object-fit: cover;" />
+                            </div>
+                        }
+
+                        <input type="file" asp-for="AvatarFile" class="form-control" accept="image/*" />
+                        <div class="form-text text-muted mt-1">
+                            Định dạng: JPG, PNG. Kích thước khuyến nghị: 200x200px trở lên.
+                        </div>
+                        <span asp-validation-for="AvatarFile" class="text-danger"></span>
+                    </div>
+
+                    <!-- Các trường thông tin -->
+                    <div class="mb-3">
+                        <label asp-for="Form.Name" class="form-label fw-medium">
+                            Họ tên <span class="text-danger">*</span>
+                        </label>
+                        <input asp-for="Form.Name" class="form-control" placeholder="Ví dụ: Nguyễn Văn A"  />
+                        <span asp-validation-for="Form.Name" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Form.Email" class="form-label fw-medium">
+                            Email <span class="text-danger">*</span>
+                        </label>
+                        <input asp-for="Form.Email" class="form-control" type="email" placeholder="example@gmail.com"  />
+                        <span asp-validation-for="Form.Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Form.PhoneNumber" class="form-label fw-medium">
+                            Số điện thoại
+                        </label>
+                        <input asp-for="Form.PhoneNumber" class="form-control" placeholder="Ví dụ: 0901234567" />
+                        <span asp-validation-for="Form.PhoneNumber" class="text-danger"></span>
+                    </div>
+
+                    <hr class="my-4" />
+
+                    <div class="d-flex gap-3 justify-content-center justify-content-md-start">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-save"></i> Lưu thay đổi
+                        </button>
+
+                        <a asp-page="/User/Profile" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Quay lại
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Gợi ý bảo mật -->
+        <div class="alert alert-light mt-4 small text-center">
+            <i class="bi bi-shield-check me-2"></i>
+            Thông tin của bạn được bảo mật. Chỉ cập nhật khi cần thiết.
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
