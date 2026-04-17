@@ -1,0 +1,30 @@
+# Project code file locations (maintain this list at the top of each file):
+# - .gitignore
+
+# .NET
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.log
+
+# Rider / VS / VSCode
+.idea/
+.vscode/
+.vs/
+
+# Docker
+**/bin/
+**/obj/
+
+# Environment
+.env
+
+# SQL / Data
+*.mdf
+*.ldf
+
+# OS
+.DS_Store
+Thumbs.db

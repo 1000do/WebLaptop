@@ -1,0 +1,57 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36518.9
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LTShop232.API", "LTShop232.API\LTShop232.API.csproj", "{3AD46030-0258-AC46-CA2F-E55CA08406B9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Infrastructure", "Infrastructure\Infrastructure.csproj", "{E7C467C8-4C72-454C-A59B-B1BAED0E9B9B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Domain", "Domain\Domain.csproj", "{01E05FDB-1E6C-429C-A1B9-8378D92A04A4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Application", "Application\Application.csproj", "{4F48E92F-FA84-4E13-9040-E302C022004D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LTShop232.Razor", "LTShop232.Razor\LTShop232.Razor.csproj", "{88AD3D95-AB4A-4B30-A968-4B0E652FDFCA}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}"
+	ProjectSection(SolutionItems) = preProject
+		.env.example = .env.example
+		.gitignore = .gitignore
+		docker-compose.yml = docker-compose.yml
+		README.md = README.md
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3AD46030-0258-AC46-CA2F-E55CA08406B9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3AD46030-0258-AC46-CA2F-E55CA08406B9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3AD46030-0258-AC46-CA2F-E55CA08406B9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3AD46030-0258-AC46-CA2F-E55CA08406B9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E7C467C8-4C72-454C-A59B-B1BAED0E9B9B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E7C467C8-4C72-454C-A59B-B1BAED0E9B9B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E7C467C8-4C72-454C-A59B-B1BAED0E9B9B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E7C467C8-4C72-454C-A59B-B1BAED0E9B9B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{01E05FDB-1E6C-429C-A1B9-8378D92A04A4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{01E05FDB-1E6C-429C-A1B9-8378D92A04A4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{01E05FDB-1E6C-429C-A1B9-8378D92A04A4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{01E05FDB-1E6C-429C-A1B9-8378D92A04A4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4F48E92F-FA84-4E13-9040-E302C022004D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4F48E92F-FA84-4E13-9040-E302C022004D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4F48E92F-FA84-4E13-9040-E302C022004D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4F48E92F-FA84-4E13-9040-E302C022004D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{88AD3D95-AB4A-4B30-A968-4B0E652FDFCA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{88AD3D95-AB4A-4B30-A968-4B0E652FDFCA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{88AD3D95-AB4A-4B30-A968-4B0E652FDFCA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{88AD3D95-AB4A-4B30-A968-4B0E652FDFCA}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {08B03BAD-46D2-454C-895D-AAB0E8ED48EB}
+	EndGlobalSection
+EndGlobal
